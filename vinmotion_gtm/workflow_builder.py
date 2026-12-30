@@ -44,7 +44,6 @@ def _intake_nodes() -> list[dict[str, Any]]:
             "op": "equals", "ref": "@step:text-d8-physics-gate", "value": "PASS"
         }),
         _node("agent-d8-fix-brief", "agent", "4B. Gợi ý sửa thông số và lưu vết R&D", 680, 460, {
-            "refs": [_ref("ask-d8-pitch", "Đề bài gốc"), _ref("text-d8-physics-gate", "Danh sách lỗi vật lý")],
             "prompt": (
                 "Từ @[1. Nhập đề bài ngành B2B VinMotion](step:ask-d8-pitch) và "
                 "@[2. Tiền kiểm vật lý và nhãn AI 0 credit](step:text-d8-physics-gate), "
@@ -77,7 +76,6 @@ def _production_nodes() -> list[dict[str, Any]]:
             "instructions": "Giọng thuyết minh doanh nghiệp, không đọc chú thích ngoài lời thoại.",
         }),
         _node("agent-d8-final-audit", "agent", "6. Hậu kiểm guidelines trước khi trình", 1680, 140, {
-            "refs": [_ref("text-d8-pitch-copy", "Nội dung pitch song ngữ")],
             "prompt": (
                 "Đọc /resources/brand/guidelines.md và hậu kiểm @[4A. Soạn kịch bản pitch song ngữ](step:text-d8-pitch-copy). "
                 "Cảnh báo rõ nếu workspace đang lệch khỏi VinMotion và chốt danh mục 4 cổng Pilot."

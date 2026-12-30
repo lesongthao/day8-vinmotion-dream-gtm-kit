@@ -68,18 +68,6 @@
           "type": "agent",
           "label": "4B. Gợi ý sửa thông số và lưu vết R&D",
           "config": {
-            "refs": [
-              {
-                "ref": "step:ask-d8-pitch",
-                "role": "Reference",
-                "caption": "Đề bài gốc"
-              },
-              {
-                "ref": "step:text-d8-physics-gate",
-                "role": "Reference",
-                "caption": "Danh sách lỗi vật lý"
-              }
-            ],
             "prompt": "Từ @[1. Nhập đề bài ngành B2B VinMotion](step:ask-d8-pitch) và @[2. Tiền kiểm vật lý và nhãn AI 0 credit](step:text-d8-physics-gate), viết lại bản brief đạt chuẩn R&D dưới 80 từ và gắn nhãn AI Concept Visualization. Không render media."
           },
           "position": {
@@ -138,13 +126,6 @@
           "type": "agent",
           "label": "6. Hậu kiểm guidelines trước khi trình",
           "config": {
-            "refs": [
-              {
-                "ref": "step:text-d8-pitch-copy",
-                "role": "Reference",
-                "caption": "Nội dung pitch song ngữ"
-              }
-            ],
             "prompt": "Đọc /resources/brand/guidelines.md và hậu kiểm @[4A. Soạn kịch bản pitch song ngữ](step:text-d8-pitch-copy). Cảnh báo rõ nếu workspace đang lệch khỏi VinMotion và chốt danh mục 4 cổng Pilot."
           },
           "position": {
