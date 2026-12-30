@@ -9,7 +9,7 @@
 
 1. **Tab 1 (Triển lãm 5 ngành thương mại & Thanh kéo Trước/Sau):** Banner khẩn cấp CES 2027 Booth #4901 (ảnh chụp thật từ `vinmotion.net`), rèm kéo so sánh trực tiếp giữa ảnh AI tự do bị R&D bác bỏ và ảnh Vita Dream khóa `product_lock`, cùng 5 ngành B2B kèm hóa đơn 2 lớp (`~1.444 cr/bộ pitch`).
 2. **Tab 2 (Phòng thí nghiệm sống):** Động cơ Tiền kiểm vật lý tất định `0 credit` cho phép nhập tự do bất kỳ brief tiếng Việt/Anh nào, bắt lỗi tải trọng (`>15 kg`), `DoF` (`29` vs `24`), chiều cao MiniMotion (`130 cm`), pin `>3h` thiếu thay pin nóng `<60s`, chip `Snapdragon` vs `Qualcomm Dragonwing IQ9/IQ10`, `[...]` TTS, thiếu `AI Concept Visualization` và giới hạn Zod `12.000` ký tự, xuất tệp `vita-qa-report/v2` JSON; đi kèm trình phát Storyboard 16 giây (`4 x 4s Veo 3.1 Lite`).
-3. **Tab 3 (Kho Workflow `pam.workflow` v1 & Starter Pack):** Sơ đồ DAG SVG tương tác kèm bộ soi chi tiết nút cho 3 tệp Workflow tương thích 100% schema trực tiếp (`12`, `10`, `9` nodes) và 5 tệp Starter Pack tải hoặc xem trước trực tiếp.
+3. **Tab 3 (Kho Workflow `pam.workflow` v1, Bằng chứng nạp sống & Starter Pack):** Sơ đồ DAG SVG tương tác kèm bộ soi chi tiết nút cho 3 tệp Workflow tương thích 100% schema trực tiếp (`12`, `10`, `9` nodes), khu vực **Bằng chứng Nạp Sống 0 lỗi trên Canvas `dream.vita.day` (30/12/2026)** gồm 3 ảnh chụp thực tế có Lightbox phóng to 1:1 và giải thích `2 bước cần thiết lập`, cùng 5 tệp Starter Pack tải hoặc xem trước trực tiếp.
 4. **Tab 4 (Phòng tác chiến sáng thứ Năm):** Kịch bản điều hành 60 phút, bộ gợi ý cấu hình `M2Basic / M2Advanced / M2Ultra`, 6 thẻ đối đáp phản biện theo vai trò có nút nhảy thẳng sang bằng chứng, hợp đồng Pilot 30 ngày (4 tuần x 4 cổng định lượng) và bản tóm tắt 1 trang in PDF (`window.print()`).
 5. **Tab 5 (Thương mại hóa 12 tháng & ROI 2 lớp):** Bộ mô phỏng 5 thanh trượt (công khai giả định `đồng/cr`), biểu đồ SVG 3 cột so sánh, thang mở rộng 4 sóng (`28.000 -> 115.000 cr/tháng`, `6 -> 42+` người dùng) và 6 đề xuất sản phẩm `P0 / P1 / P2` gửi đội ngũ Vita Dream.
 
@@ -20,6 +20,7 @@
   - `workflows/vinmotion_ces2027_rapid_workflow.json` (10 nodes)
   - `workflows/vinmotion_ieee_paper_to_social_workflow.json` (9 nodes)
 - **Starter Pack (5 tệp):** `SKILL.md`, `motion2_truth_sheet.md`, `minimotion_truth_sheet.md`, `vinmotion_brand_guidelines.md`, `vinmotion_assets_manifest.json`
+- **Bằng chứng nạp sống trên `dream.vita.day` (3 tệp PNG, 1024x640):** `live_proof/dream_canvas_vertical_12steps.png` (Workflow ID `7373b750-98e6-4940-a6aa-97ba55e66c03`), `live_proof/dream_canvas_ces2027_10steps.png` (Workflow ID `6ad64f2c-bc94-4ce9-9f28-0e8fad827055`), `live_proof/dream_workflows_list_live.png`
 - **Tài sản thị giác (7 tệp):** `demos/vinmotion_factory.jpg`, `demos/vinmotion_hospitality.jpg`, `demos/vinmotion_teleop.jpg`, `demos/vinmotion_patrol.jpg`, `demos/vinmotion_minimotion.jpg`, `demos/vinmotion_naive_ai_fail.jpg`, `demos/vinmotion_ces2027_live.png`
 
 ## 3. Kiểm chứng cục bộ
@@ -27,5 +28,6 @@
 ```powershell
 python -X utf8 -B scripts/validate_day8.py
 cd web
+node --experimental-strip-types --test tests/logic.test.ts
 npm run build
 ```

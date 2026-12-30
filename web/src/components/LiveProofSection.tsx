@@ -1,8 +1,40 @@
-import { useEffect, useState } from "react";
-import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, Maximize2, ShieldCheck, X } from "lucide-react";
+import { type RefObject, useEffect, useRef, useState } from "react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Maximize2,
+  ShieldCheck,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 import { EXPECTED_SETUP_NOTES, LIVE_PROOF_ITEMS, type LiveProofItem } from "../data/workflowData";
 import { assetUrl } from "../lib/format";
 import { NeoBadge } from "./NeoPrimitives";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
+
+function trapFocusInsideModal(ev: KeyboardEvent, panel: HTMLElement | null): void {
+  if (ev.key !== "Tab" || !panel) return;
+  const nodes = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+  if (nodes.length === 0) return;
+  const first = nodes[0];
+  const last = nodes[nodes.length - 1];
+  const active = document.activeElement as HTMLElement | null;
+  if (ev.shiftKey) {
+    if (!active || active === first || !panel.contains(active)) {
+      ev.preventDefault();
+      last.focus();
+    }
+  } else if (!active || active === last || !panel.contains(active)) {
+    ev.preventDefault();
+    first.focus();
+  }
+}
 
 interface ProofCardProps {
   item: LiveProofItem;
@@ -26,7 +58,7 @@ function LiveProofCard({ item, onZoom }: ProofCardProps) {
         <img
           src={assetUrl(item.imagePath)}
           alt={item.imageAlt}
-          loading="lazy"
+          decoding="async"
           className="aspect-[16/10] w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.02]"
         />
         <span className="neo-badge absolute right-2.5 bottom-2.5 bg-[#facc00] text-black">
@@ -59,25 +91,31 @@ function LiveProofCard({ item, onZoom }: ProofCardProps) {
 
 interface LightboxFooterProps {
   current: LiveProofItem;
+  isZoomed: boolean;
+  onToggleZoom: () => void;
   onPrev: () => void;
   onNext: () => void;
 }
 
-function LightboxFooter({ current, onPrev, onNext }: LightboxFooterProps) {
+function LightboxFooter({ current, isZoomed, onToggleZoom, onPrev, onNext }: LightboxFooterProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-black bg-white px-4 py-3">
-      <div className="max-w-2xl text-xs text-black/85">
-        <p className="font-extrabold text-black">
+    <div className="flex flex-wrap items-center justify-between gap-2.5 border-t-2 border-black bg-white px-3.5 py-2.5 sm:px-4 sm:py-3">
+      <div className="max-w-xl text-xs text-black/85">
+        <p className="font-extrabold text-black break-all">
           ID: {current.workflowId} ({current.statusLabel})
         </p>
-        <p className="mt-0.5">{current.summary}</p>
+        <p className="mt-0.5 hidden sm:block">{current.summary}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={onPrev} className="neo-btn bg-white px-3 py-1.5 text-xs text-black">
+        <button type="button" onClick={onToggleZoom} className="neo-btn bg-[#facc00] px-2.5 py-1.5 text-xs text-black">
+          {isZoomed ? <ZoomOut className="h-3.5 w-3.5" /> : <ZoomIn className="h-3.5 w-3.5" />}
+          {isZoomed ? "Thu vừa khung" : "Phóng 1:1"}
+        </button>
+        <button type="button" onClick={onPrev} className="neo-btn bg-white px-2.5 py-1.5 text-xs text-black">
           <ChevronLeft className="h-4 w-4" />
           Ảnh trước
         </button>
-        <button type="button" onClick={onNext} className="neo-btn bg-white px-3 py-1.5 text-xs text-black">
+        <button type="button" onClick={onNext} className="neo-btn bg-white px-2.5 py-1.5 text-xs text-black">
           Ảnh sau
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -85,7 +123,7 @@ function LightboxFooter({ current, onPrev, onNext }: LightboxFooterProps) {
           href={assetUrl(current.imagePath)}
           target="_blank"
           rel="noreferrer"
-          className="neo-btn bg-[#5294ff] px-3 py-1.5 text-xs text-black"
+          className="neo-btn bg-[#5294ff] px-2.5 py-1.5 text-xs text-black"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           Mở ảnh gốc
@@ -102,15 +140,24 @@ interface LightboxProps {
   onClose: () => void;
 }
 
-function LightboxHeader({ current, onClose }: { current: LiveProofItem; onClose: () => void }) {
+function LightboxHeader({
+  current,
+  closeBtnRef,
+  onClose,
+}: {
+  current: LiveProofItem;
+  closeBtnRef: RefObject<HTMLButtonElement | null>;
+  onClose: () => void;
+}) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black bg-[#facc00] px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black bg-[#facc00] px-3.5 py-2.5 sm:px-4 sm:py-3">
       <div className="flex flex-wrap items-center gap-2">
         <NeoBadge tone="main">{current.badge}</NeoBadge>
         <NeoBadge tone="green">{current.stepCountLabel}</NeoBadge>
         <h4 className="text-sm font-extrabold text-black sm:text-base">{current.title}</h4>
       </div>
       <button
+        ref={closeBtnRef}
         type="button"
         onClick={onClose}
         className="neo-btn bg-white px-2.5 py-1.5 text-xs text-black"
@@ -123,45 +170,104 @@ function LightboxHeader({ current, onClose }: { current: LiveProofItem; onClose:
   );
 }
 
+function useLightboxEffects(
+  panelRef: RefObject<HTMLDivElement | null>,
+  closeBtnRef: RefObject<HTMLButtonElement | null>,
+  prevIdx: number,
+  nextIdx: number,
+  onChangeIndex: (nextIndex: number) => void,
+  onClose: () => void
+): void {
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [closeBtnRef]);
+
+  useEffect(() => {
+    function onKeyDown(ev: KeyboardEvent): void {
+      if (ev.key === "Escape") onClose();
+      else if (ev.key === "ArrowLeft") onChangeIndex(prevIdx);
+      else if (ev.key === "ArrowRight") onChangeIndex(nextIdx);
+      else trapFocusInsideModal(ev, panelRef.current);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [nextIdx, onChangeIndex, onClose, panelRef, prevIdx]);
+}
+
+function LightboxViewport({
+  current,
+  isZoomed,
+  onToggleZoom,
+}: {
+  current: LiveProofItem;
+  isZoomed: boolean;
+  onToggleZoom: () => void;
+}) {
+  return (
+    <div className="min-h-0 flex-1 overflow-auto bg-[#0f172a] p-2.5 sm:p-4">
+      <button
+        type="button"
+        onClick={onToggleZoom}
+        aria-label={isZoomed ? "Thu ảnh về vừa khung" : "Phóng to ảnh tỷ lệ 1:1 (1024px)"}
+        className="mx-auto block border-0 bg-transparent p-0"
+      >
+        <img
+          src={assetUrl(current.imagePath)}
+          alt={current.imageAlt}
+          className={
+            isZoomed
+              ? "w-[1024px] max-w-none cursor-zoom-out border-2 border-black bg-white"
+              : "max-h-[65vh] w-auto max-w-full cursor-zoom-in border-2 border-black bg-white object-contain"
+          }
+        />
+      </button>
+    </div>
+  );
+}
+
 function LiveProofLightbox({ items, activeIndex, onChangeIndex, onClose }: LightboxProps) {
+  const [isZoomed, setIsZoomed] = useState<boolean>(false);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const current = items[activeIndex];
   const prevIdx = (activeIndex - 1 + items.length) % items.length;
   const nextIdx = (activeIndex + 1) % items.length;
 
   useEffect(() => {
-    function onKeyDown(ev: KeyboardEvent): void {
-      if (ev.key === "Escape") onClose();
-      if (ev.key === "ArrowLeft") onChangeIndex(prevIdx);
-      if (ev.key === "ArrowRight") onChangeIndex(nextIdx);
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [nextIdx, onChangeIndex, onClose, prevIdx]);
+    setIsZoomed(false);
+  }, [activeIndex]);
+
+  useLightboxEffects(panelRef, closeBtnRef, prevIdx, nextIdx, onChangeIndex, onClose);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
     >
       <button
         type="button"
+        tabIndex={-1}
         onClick={onClose}
         aria-label="Đóng cửa sổ phóng to ảnh bằng chứng"
         className="absolute inset-0 bg-black/80 cursor-default"
       />
-      <div className="neo-card relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden bg-white">
-        <LightboxHeader current={current} onClose={onClose} />
-        <div className="flex-1 overflow-auto bg-[#0f172a] p-3 sm:p-4">
-          <img
-            src={assetUrl(current.imagePath)}
-            alt={current.imageAlt}
-            className="mx-auto max-h-[65vh] w-auto border-2 border-black bg-white object-contain"
-          />
-        </div>
+      <div
+        ref={panelRef}
+        className="neo-card relative z-10 flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden bg-white"
+      >
+        <LightboxHeader current={current} closeBtnRef={closeBtnRef} onClose={onClose} />
+        <LightboxViewport current={current} isZoomed={isZoomed} onToggleZoom={() => setIsZoomed((z) => !z)} />
         <LightboxFooter
           current={current}
+          isZoomed={isZoomed}
+          onToggleZoom={() => setIsZoomed((z) => !z)}
           onPrev={() => onChangeIndex(prevIdx)}
           onNext={() => onChangeIndex(nextIdx)}
         />
@@ -222,6 +328,17 @@ function SetupExplanationBox() {
 
 export function LiveProofSection() {
   const [zoomIndex, setZoomIndex] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  function handleOpenLightbox(idx: number): void {
+    triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setZoomIndex(idx);
+  }
+
+  function handleCloseLightbox(): void {
+    setZoomIndex(null);
+    window.requestAnimationFrame(() => triggerRef.current?.focus());
+  }
 
   return (
     <section className="neo-card flex flex-col gap-5 bg-white p-5 sm:p-6">
@@ -250,7 +367,7 @@ export function LiveProofSection() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         {LIVE_PROOF_ITEMS.map((item, idx) => (
-          <LiveProofCard key={item.id} item={item} onZoom={() => setZoomIndex(idx)} />
+          <LiveProofCard key={item.id} item={item} onZoom={() => handleOpenLightbox(idx)} />
         ))}
       </div>
 
@@ -261,7 +378,7 @@ export function LiveProofSection() {
           items={LIVE_PROOF_ITEMS}
           activeIndex={zoomIndex}
           onChangeIndex={setZoomIndex}
-          onClose={() => setZoomIndex(null)}
+          onClose={handleCloseLightbox}
         />
       )}
     </section>

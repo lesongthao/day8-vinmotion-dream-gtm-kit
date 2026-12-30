@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 from typing import Any
@@ -219,7 +220,7 @@ def validate_assets_and_manifest(public_dir: Path) -> tuple[list[str], set[str]]
 
 
 def validate_live_proofs(public_dir: Path) -> list[str]:
-    """Kiểm tra 3 ảnh chụp bằng chứng nạp sống trên canvas `dream.vita.day` tồn tại và đúng định dạng PNG."""
+    """Kiểm tra 3 ảnh chụp bằng chứng nạp sống trên canvas `dream.vita.day` tồn tại, đúng PNG và đủ độ phân giải."""
     errors: list[str] = []
     proof_dir = public_dir / "live_proof"
     for fname in EXPECTED_LIVE_PROOFS:
@@ -228,12 +229,16 @@ def validate_live_proofs(public_dir: Path) -> list[str]:
             errors.append(f"Thiếu hoặc rỗng ảnh bằng chứng nạp sống: live_proof/{fname}")
             continue
         try:
-            header = fpath.read_bytes()[:8]
+            head = fpath.read_bytes()[:24]
         except OSError as exc:
             errors.append(f"Không đọc được ảnh bằng chứng live_proof/{fname}: {exc}")
             continue
-        if header != PNG_MAGIC:
-            errors.append(f"Ảnh bằng chứng live_proof/{fname} không đúng chữ ký nhị phân PNG")
+        if len(head) < 24 or head[:8] != PNG_MAGIC or head[12:16] != b"IHDR":
+            errors.append(f"Ảnh bằng chứng live_proof/{fname} không đúng định dạng PNG/IHDR")
+            continue
+        width, height = struct.unpack(">II", head[16:24])
+        if width < 640 or height < 360:
+            errors.append(f"Ảnh bằng chứng live_proof/{fname} độ phân giải quá nhỏ ({width}x{height})")
     return errors
 
 

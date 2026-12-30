@@ -127,7 +127,7 @@ export default function App() {
             >
               Xem lại Day 7 Discovery Report
             </a>
-            <span>Hồ sơ độc lập Day 8 (3 Workflows + 5 Starter Pack + 7 Visual Demos)</span>
+            <span>Hồ sơ độc lập Day 8 (3 Workflows + 3 Live Canvas Proofs + 5 Starter Pack + 7 Visual Demos)</span>
           </div>
         </div>
       </footer>
