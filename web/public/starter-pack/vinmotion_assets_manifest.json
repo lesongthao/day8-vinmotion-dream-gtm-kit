@@ -2,7 +2,7 @@
   "schema": "vita.brand.assets/v1",
   "brand": "VinMotion (Vingroup Physical AI & Robotics)",
   "updatedAt": "2026-12-30T03:30:00.000Z",
-  "note": "Pre-hydrated brand/assets.json giai quyet loi Sandbox khoi tao rong {} va loi 13/15 UUID logo khong khop trong kiem toan Day 2-4. Tai tep nay cung anh goc len thu muc brand/ trong workspace Vita Dream truoc khi chay workflow.",
+  "note": "Tệp brand/assets.json nạp sẵn giải quyết lỗi Sandbox khởi tạo rỗng {} và lỗi 13/15 UUID logo không khớp trong kiểm toán Day 2 đến Day 4. Tải tệp này cùng ảnh gốc lên thư mục brand/ trong workspace Vita Dream trước khi chạy workflow.",
   "colorTokens": {
     "chassisMatteWhite": "#F4F6F9",
     "actuatorTitanium": "#2B313B",
@@ -16,6 +16,7 @@
       "depthMm": 253,
       "foldedCm": "85 x 49 x 47",
       "weightKg": 63,
+      "weightToleranceKg": 1,
       "dof": 29,
       "kneeTorqueNm": 330,
       "jointSpeedRadS": 12,
@@ -42,7 +43,7 @@
       "relativePath": "demos/vinmotion_factory.jpg",
       "aspectRatio": "16:9",
       "approvedBy": "Product Marketing & Robotics R&D",
-      "usage": "Khoa ty le 1.632 mm, ban tay 5 ngon va khop vai trong cac kich ban nha may VinFast."
+      "usage": "Khóa tỷ lệ 1.632 mm, bàn tay 5 ngón và khớp vai trong các kịch bản nhà máy VinFast."
     },
     {
       "assetKey": "motion2_hospitality_anchor",
@@ -51,7 +52,7 @@
       "relativePath": "demos/vinmotion_hospitality.jpg",
       "aspectRatio": "16:9",
       "approvedBy": "Product Marketing",
-      "usage": "Boi canh sanh khach san 5 sao, giu ty le chieu cao robot so voi khach hang."
+      "usage": "Bối cảnh sảnh khách sạn 5 sao, giữ tỷ lệ chiều cao robot so với khách hàng."
     },
     {
       "assetKey": "ieee_teleop_vn_us",
@@ -60,7 +61,7 @@
       "relativePath": "demos/vinmotion_teleop.jpg",
       "aspectRatio": "16:9",
       "approvedBy": "Robotics R&D",
-      "usage": "Minh hoa dieu khien toan than xuyen luc dia Ha Noi - My dat giai Best in Class."
+      "usage": "Minh họa điều khiển toàn thân xuyên lục địa Hà Nội - Mỹ đạt giải Best in Class."
     },
     {
       "assetKey": "motion2_night_patrol",
@@ -69,7 +70,7 @@
       "relativePath": "demos/vinmotion_patrol.jpg",
       "aspectRatio": "16:9",
       "approvedBy": "Product Marketing",
-      "usage": "Boi canh tuan tra an ninh ca dem va quy trinh thay pin nong duoi 60 giay."
+      "usage": "Bối cảnh tuần tra an ninh ca đêm và quy trình thay pin nóng dưới 60 giây."
     },
     {
       "assetKey": "minimotion_lab_stem",
@@ -78,7 +79,7 @@
       "relativePath": "demos/vinmotion_minimotion.jpg",
       "aspectRatio": "16:9",
       "approvedBy": "Education & R&D",
-      "usage": "Khoa hinh dang MiniMotion 130 cm nghiem tuc trong phong lab dai hoc."
+      "usage": "Khóa hình dáng MiniMotion 130 cm nghiêm túc trong phòng lab đại học."
     },
     {
       "assetKey": "ces2027_qualcomm_banner",
@@ -87,7 +88,7 @@
       "relativePath": "demos/vinmotion_ces2027_live.png",
       "aspectRatio": "16:9",
       "approvedBy": "Event Marketing",
-      "usage": "Anh chup truc tiep thong bao CES 2027 Booth #4901 tren vinmotion.net."
+      "usage": "Ảnh chụp trực tiếp thông báo CES 2027 Booth #4901 trên vinmotion.net."
     }
   ]
 }

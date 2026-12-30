@@ -1,31 +1,31 @@
-# Motion 2 Verified Hardware Truth Sheet (25 Thong So Khoa Cung)
+# Motion 2 Verified Hardware Truth Sheet (25 Thông Số Khóa Cứng)
 
-Tai lieu tham chieu nguon su that (Single Source of Truth) cho moi workflow Vita Dream cua VinMotion. Moi dau ra creative sai lech cac thong so duoi day phai bi chan ngay tai Cong Tien kiem vat ly 0 credit.
+Tài liệu tham chiếu nguồn sự thật (Single Source of Truth) cho mọi workflow Vita Dream của VinMotion. Mọi đầu ra creative sai lệch các thông số dưới đây phải bị chặn ngay tại Cổng Tiền kiểm vật lý 0 credit.
 
-| STT | Hang muc thong so | Gia tri da xac thuc | Ghi chu kiem duyet marketing |
+| STT | Hạng mục thông số | Giá trị đã xác thực | Ghi chú kiểm duyệt marketing |
 | --- | --- | --- | --- |
-| 1 | Ten san pham | VinMotion Motion 2 | Nen tang robot hinh nguoi thuong mai chu luc |
-| 2 | Don vi phat trien | VinMotion (Vingroup, thanh lap 01/2025) | Von dieu le 1.000 ty dong |
-| 3 | Lanh dao chuyen mon | TS. Nguyen Trung Quan (Chu tich kiem CSO) | Tien si CMU, Postdoc MIT, cuu giang vien USC |
-| 4 | Kich thuoc tong the (Dung) | 1.632 x 489 x 253 mm | Khoa ty le chieu cao ~1,63 m so voi nguoi that |
-| 5 | Kich thuoc gap gon van chuyen | 85 x 49 x 47 cm | Cho phep dong thung va van chuyen linh hoat |
-| 6 | Khoi luong tong the | 63 +- 1 kg | Neu ro chi phi di chuyen khi so sanh voi quay thuc dia |
-| 7 | Tong so bac tu do (DoF) | 29 DoF | Cam nham voi 24 DoF cua MiniMotion hoac 40 khop |
-| 8 | Ban tay thao tac | Ban tay 5 ngon linh hoat | Cam anh AI ve thua hoac thieu ngon tay |
-| 9 | Mo men khop goi cuc dai | 330 Nm | Ghi chuan '330 Nm' (tranh ky tu cham giua) |
-| 10 | Toc do goc khop cuc dai | 12 rad/s | Chung minh toc do phan xa va can bang dong |
-| 11 | Tai trong dinh muc (Rated Payload) | 5 kg | Mac dinh ap dung cho moi canh nang vat trong nha may |
-| 12 | Tai trong cuc dai (Peak Payload) | 15 kg | Chi dung cho tac vu ngan han, khong ghi 50-100 kg |
-| 13 | Kiem dinh chiu luc toan than | 40 kg (Whole-body structural test) | Bat buoc tach rieng, KHONG gop thanh tai nang tay |
-| 14 | Thoi luong pin (Di bo lien tuc) | ~2 gio | Can ghi ro trong kich ban van hanh di chuyen |
-| 15 | Thoi luong pin (Dung / Le tan) | ~3 gio | Phu hop boi canh khach san, trien lam |
-| 16 | Co che thay pin nong (Hot-swap) | Duoi 60 giay (<60 s) | Bat buoc nhac kem khi mo ta ca lam viec >3 gio |
-| 17 | Kha nang tu sac | Ho tro tu quay ve tram sac | Tang gia tri van hanh ca dem 24/7 |
-| 18 | Cau hinh ban thuong mai | M2Basic, M2Advanced, M2Ultra | Chon dung goi theo nhu cau SDK va ket noi |
-| 19 | Nen tang xu ly Physical AI | Qualcomm Dragonwing IQ9 / IQ10 | Cam goi chung la Snapdragon |
-| 20 | Nang luc tinh toan AI bien | 100 den 500+ TOPS (theo cau hinh) | Xu ly nhan thuc va dieu khien truc tiep tren thiet bi |
-| 21 | Bo chi so thuc nghiem R&D | He 3S (Stability, Safety, Speed) | Khong tu bia them % vuot ngoai log thuc nghiem |
-| 22 | Thanh tuu quoc te 2026 | Best in Class Teleoperation (IEEE Humanoids 2026) | Dieu khien toan than xuyen luc dia Viet Nam - My |
-| 23 | Cong trinh khoa hoc cong bo | 5 bai bao tai IEEE Humanoids 2026 (gom SAVIOR) | Nguon du lieu goc cho chuoi video hang tuan |
-| 24 | Su kien trong diem sap toi | CES 2027 (6-9/01/2027, LVCC Booth #4901) | Thong diep dong trung bay: Together with Qualcomm |
-| 25 | Nhan minh bach AI bat buoc | AI Concept Visualization | Gan tren 100% hinh anh/video mo phong tu Vita Dream |
+| 1 | Tên sản phẩm | VinMotion Motion 2 | Nền tảng robot hình người thương mại chủ lực |
+| 2 | Đơn vị phát triển | VinMotion (Vingroup, thành lập 01/2025) | Vốn điều lệ 1.000 tỷ đồng |
+| 3 | Lãnh đạo chuyên môn | TS. Nguyễn Trung Quân (Chủ tịch kiêm CSO) | Tiến sĩ CMU, Postdoc MIT, cựu giảng viên USC |
+| 4 | Kích thước tổng thể (Đứng) | 1.632 x 489 x 253 mm | Khóa tỷ lệ chiều cao ~1,63 m so với người thật |
+| 5 | Kích thước gập gọn vận chuyển | 85 x 49 x 47 cm | Cho phép đóng thùng và vận chuyển linh hoạt |
+| 6 | Khối lượng tổng thể | 63 ± 1 kg | Nêu rõ chi phí di chuyển khi so sánh với quay thực địa |
+| 7 | Tổng số bậc tự do (DoF) | 29 DoF | Cấm nhầm với 24 DoF của MiniMotion hoặc 40 khớp |
+| 8 | Bàn tay thao tác | Bàn tay 5 ngón linh hoạt | Cấm ảnh AI vẽ thừa hoặc thiếu ngón tay |
+| 9 | Mô men khớp gối cực đại | 330 Nm | Ghi chuẩn '330 Nm' (tránh ký tự chấm giữa) |
+| 10 | Tốc độ góc khớp cực đại | 12 rad/s | Chứng minh tốc độ phản xạ và cân bằng động |
+| 11 | Tải trọng định mức (Rated Payload) | 5 kg | Mặc định áp dụng cho mọi cảnh nâng vật trong nhà máy |
+| 12 | Tải trọng cực đại (Peak Payload) | 15 kg | Chỉ dùng cho tác vụ ngắn hạn, không ghi 50-100 kg |
+| 13 | Kiểm định chịu lực toàn thân | 40 kg (Whole-body structural test) | Bắt buộc tách riêng, KHÔNG gộp thành tải nâng tay |
+| 14 | Thời lượng pin (Đi bộ liên tục) | ~2 giờ | Cần ghi rõ trong kịch bản vận hành di chuyển |
+| 15 | Thời lượng pin (Đứng / Lễ tân) | ~3 giờ | Phù hợp bối cảnh khách sạn, triển lãm |
+| 16 | Cơ chế thay pin nóng (Hot-swap) | Dưới 60 giây (<60 s) | Bắt buộc nhắc kèm khi mô tả ca làm việc >3 giờ |
+| 17 | Khả năng tự sạc | Hỗ trợ tự quay về trạm sạc | Tăng giá trị vận hành ca đêm 24/7 |
+| 18 | Cấu hình bán thương mại | M2Basic, M2Advanced, M2Ultra | Chọn đúng gói theo nhu cầu SDK và kết nối |
+| 19 | Nền tảng xử lý Physical AI | Qualcomm Dragonwing IQ9 / IQ10 | Cấm gọi chung là Snapdragon |
+| 20 | Năng lực tính toán AI biên | 100 đến 500+ TOPS (theo cấu hình) | Xử lý nhận thức và điều khiển trực tiếp trên thiết bị |
+| 21 | Bộ chỉ số thực nghiệm R&D | Hệ 3S (Stability, Safety, Speed) | Không tự bịa thêm % vượt ngoài log thực nghiệm |
+| 22 | Thành tựu quốc tế 2026 | Best in Class Teleoperation (IEEE Humanoids 2026) | Điều khiển toàn thân xuyên lục địa Việt Nam - Mỹ |
+| 23 | Công trình khoa học công bố | 5 bài báo tại IEEE Humanoids 2026 (gồm SAVIOR) | Nguồn dữ liệu gốc cho chuỗi video hàng tuần |
+| 24 | Sự kiện trọng điểm sắp tới | CES 2027 (6-9/01/2027, LVCC Booth #4901) | Thông điệp đồng trưng bày: Together with Qualcomm |
+| 25 | Nhãn minh bạch AI bắt buộc | AI Concept Visualization | Gắn trên 100% hình ảnh/video mô phỏng từ Vita Dream |

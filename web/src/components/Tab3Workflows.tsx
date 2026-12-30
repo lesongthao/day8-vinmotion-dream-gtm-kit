@@ -28,6 +28,15 @@ export function Tab3Workflows() {
   const activeDoc = loadedDocs[activeMeta.id];
 
   useEffect(() => {
+    if (!previewPack) return;
+    function onKeyDown(ev: KeyboardEvent): void {
+      if (ev.key === "Escape") setPreviewPack(null);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewPack]);
+
+  useEffect(() => {
     let cancelled = false;
     async function loadWorkflow(): Promise<void> {
       if (loadedDocs[activeMeta.id]) {

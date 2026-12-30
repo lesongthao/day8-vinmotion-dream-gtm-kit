@@ -36,6 +36,20 @@ interface PositionedNode {
   h: number;
 }
 
+interface LoopBox {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+interface EdgePathSpec {
+  d: string;
+  labelX: number;
+  labelY: number;
+}
+
 const TYPE_BG: Record<string, string> = {
   ask: "#ffffff",
   media: "#eef5ff",
@@ -48,34 +62,109 @@ const TYPE_BG: Record<string, string> = {
   agent: "#fed7aa",
 };
 
-function computeLayout(nodes: PamWorkflowNode[]): { items: PositionedNode[]; width: number; height: number } {
-  const byId = new Map(nodes.map((n) => [n.id, n]));
-  const raw = nodes.map((n) => {
-    const parent = n.parentId ? byId.get(n.parentId) : undefined;
-    const rx = parent ? parent.position.x + 28 : n.position.x;
-    const ry = parent ? parent.position.y + n.position.y * 0.52 + 48 : n.position.y;
-    return { node: n, rx, ry };
-  });
+const NODE_W = 164;
+const NODE_H = 66;
+const COL_STEP = 232;
+const CHILD_GAP_Y = 24;
+const SIBLING_GAP_Y = 30;
 
-  const minX = Math.min(...raw.map((r) => r.rx));
-  const minY = Math.min(...raw.map((r) => r.ry));
+function computeLayout(nodes: PamWorkflowNode[]): {
+  items: PositionedNode[];
+  loopBoxes: LoopBox[];
+  width: number;
+  height: number;
+} {
+  const topNodes = nodes.filter((n) => !n.parentId);
+  const childrenByParent = new Map<string, PamWorkflowNode[]>();
+  for (const n of nodes) {
+    if (!n.parentId) continue;
+    const list = childrenByParent.get(n.parentId) ?? [];
+    list.push(n);
+    childrenByParent.set(n.parentId, list);
+  }
+  for (const list of childrenByParent.values()) {
+    list.sort((a, b) => a.position.y - b.position.y);
+  }
 
-  const scaleX = 0.42;
-  const scaleY = 0.45;
-  const w = 152;
-  const h = 64;
+  const distinctXs = Array.from(new Set(topNodes.map((n) => n.position.x))).sort((a, b) => a - b);
+  const colIndexByX = new Map(distinctXs.map((x, idx) => [x, idx]));
+  const minRawY = Math.min(...topNodes.map((n) => n.position.y));
 
-  const items: PositionedNode[] = raw.map((r) => ({
-    node: r.node,
-    x: Math.round((r.rx - minX) * scaleX) + 20,
-    y: Math.round((r.ry - minY) * scaleY) + 20,
-    w,
-    h,
-  }));
+  const items: PositionedNode[] = [];
+  const loopBoxes: LoopBox[] = [];
 
-  const maxRight = Math.max(...items.map((i) => i.x + i.w)) + 28;
-  const maxBottom = Math.max(...items.map((i) => i.y + i.h)) + 28;
-  return { items, width: Math.max(820, maxRight), height: Math.max(380, maxBottom) };
+  for (const colRawX of distinctXs) {
+    const colIdx = colIndexByX.get(colRawX) ?? 0;
+    const colX = 24 + colIdx * COL_STEP;
+    const colNodes = topNodes
+      .filter((n) => n.position.x === colRawX)
+      .sort((a, b) => a.position.y - b.position.y);
+
+    let cursorBottom = 16;
+    for (const node of colNodes) {
+      const idealY = Math.round((node.position.y - minRawY) * 0.42) + 28;
+      const y = Math.max(idealY, cursorBottom + SIBLING_GAP_Y);
+      items.push({ node, x: colX, y, w: NODE_W, h: NODE_H });
+
+      const children = childrenByParent.get(node.id) ?? [];
+      if (children.length > 0) {
+        let childY = y + NODE_H + CHILD_GAP_Y;
+        for (const child of children) {
+          items.push({ node: child, x: colX + 12, y: childY, w: NODE_W, h: NODE_H });
+          childY += NODE_H + CHILD_GAP_Y;
+        }
+        const boxBottom = childY - CHILD_GAP_Y + 12;
+        loopBoxes.push({
+          id: `box-${node.id}`,
+          x: colX - 10,
+          y: y - 10,
+          w: NODE_W + 32,
+          h: boxBottom - (y - 10),
+        });
+        cursorBottom = boxBottom;
+      } else {
+        cursorBottom = y + NODE_H;
+      }
+    }
+  }
+
+  const maxRight = Math.max(...items.map((i) => i.x + i.w), ...loopBoxes.map((b) => b.x + b.w)) + 32;
+  const maxBottom = Math.max(...items.map((i) => i.y + i.h), ...loopBoxes.map((b) => b.y + b.h)) + 32;
+  return { items, loopBoxes, width: Math.max(820, maxRight), height: Math.max(380, maxBottom) };
+}
+
+function buildEdgeGeometry(src: PositionedNode, tgt: PositionedNode): EdgePathSpec {
+  const sameColumn = Math.abs(src.x - tgt.x) < 40;
+  if (sameColumn && tgt.y < src.y) {
+    const x = src.x + src.w / 2;
+    const y1 = src.y;
+    const y2 = tgt.y + tgt.h;
+    return {
+      d: `M ${x} ${y1} L ${x} ${y2}`,
+      labelX: x + 28,
+      labelY: (y1 + y2) / 2,
+    };
+  }
+  if (sameColumn && tgt.y > src.y) {
+    const x = src.x + src.w / 2;
+    const y1 = src.y + src.h;
+    const y2 = tgt.y;
+    return {
+      d: `M ${x} ${y1} L ${x} ${y2}`,
+      labelX: x + 28,
+      labelY: (y1 + y2) / 2,
+    };
+  }
+  const x1 = src.x + src.w;
+  const y1 = src.y + src.h / 2;
+  const x2 = tgt.x;
+  const y2 = tgt.y + tgt.h / 2;
+  const midX = (x1 + x2) / 2;
+  return {
+    d: `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`,
+    labelX: midX,
+    labelY: (y1 + y2) / 2,
+  };
 }
 
 interface WorkflowDagSvgProps {
@@ -86,7 +175,7 @@ interface WorkflowDagSvgProps {
 }
 
 export function WorkflowDagSvg({ nodes, edges, selectedNodeId, onSelectNode }: WorkflowDagSvgProps) {
-  const { items, width, height } = computeLayout(nodes);
+  const { items, loopBoxes, width, height } = computeLayout(nodes);
   const posMap = new Map(items.map((i) => [i.node.id, i]));
 
   return (
@@ -100,41 +189,79 @@ export function WorkflowDagSvg({ nodes, edges, selectedNodeId, onSelectNode }: W
           aria-label="Sơ đồ luồng nút kết nối workflow pam.workflow v1"
         >
           <defs>
-            <marker id="neo-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <marker id="neo-arrow-dark" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
               <path d="M0,0 L8,4 L0,8 Z" fill="#000000" />
             </marker>
+            <marker id="neo-arrow-then" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#049c54" />
+            </marker>
+            <marker id="neo-arrow-else" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#ff4d50" />
+            </marker>
           </defs>
+
+          {loopBoxes.map((box) => (
+            <rect
+              key={box.id}
+              x={box.x}
+              y={box.y}
+              width={box.w}
+              height={box.h}
+              rx={5}
+              fill="#eef2ff"
+              fillOpacity={0.7}
+              stroke="#1d63ed"
+              strokeWidth={2}
+              strokeDasharray="6 4"
+            />
+          ))}
+
           {edges.map((edge) => {
             const src = posMap.get(edge.source);
             const tgt = posMap.get(edge.target);
             if (!src || !tgt) return null;
-            const x1 = src.x + src.w;
-            const y1 = src.y + src.h / 2;
-            const x2 = tgt.x;
-            const y2 = tgt.y + tgt.h / 2;
-            const midX = (x1 + x2) / 2;
+            const geom = buildEdgeGeometry(src, tgt);
             const strokeColor = edge.port === "else" ? "#ff4d50" : edge.port === "then" ? "#049c54" : "#000000";
+            const markerUrl =
+              edge.port === "else"
+                ? "url(#neo-arrow-else)"
+                : edge.port === "then"
+                  ? "url(#neo-arrow-then)"
+                  : "url(#neo-arrow-dark)";
+
             return (
               <g key={edge.id}>
                 <path
-                  d={`M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`}
+                  d={geom.d}
                   fill="none"
                   stroke={strokeColor}
                   strokeWidth={2.2}
                   strokeDasharray={edge.port === "else" ? "5 4" : undefined}
-                  markerEnd="url(#neo-arrow)"
+                  markerEnd={markerUrl}
                 />
                 {edge.port && (
-                  <text
-                    x={midX}
-                    y={(y1 + y2) / 2 - 6}
-                    textAnchor="middle"
-                    fontSize="11"
-                    fontWeight="800"
-                    fill={strokeColor}
-                  >
-                    {edge.port}
-                  </text>
+                  <g>
+                    <rect
+                      x={geom.labelX - 18}
+                      y={geom.labelY - 10}
+                      width={36}
+                      height={18}
+                      rx={3}
+                      fill="#ffffff"
+                      stroke={strokeColor}
+                      strokeWidth={1.5}
+                    />
+                    <text
+                      x={geom.labelX}
+                      y={geom.labelY + 3}
+                      textAnchor="middle"
+                      fontSize="10.5"
+                      fontWeight="800"
+                      fill={strokeColor}
+                    >
+                      {edge.port}
+                    </text>
+                  </g>
                 )}
               </g>
             );

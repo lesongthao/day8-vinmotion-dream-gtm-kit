@@ -3,29 +3,29 @@
   "version": 1,
   "exportedAt": "2026-12-30T03:30:00.000Z",
   "workflow": {
-    "name": "VinMotion IEEE Humanoids 2026 Paper-to-Pipeline (Weekly Retention Engine)",
-    "description": "Quy trinh 9 node chuyen hoa 5 bai bao khoa hoc tai IEEE Humanoids 2026 (bao gom SAVIOR va bo chi so thuc nghiem 3S: Stability, Safety, Speed) thanh chuoi video doc 9:16 hang tuan cho lanh dao doanh nghiep tren LinkedIn va YouTube. Khoa ty le 9:16 -> 9:16 cho Veo 3.1 Lite 4s va tach chi dan Eleven v4.",
+    "name": "VinMotion IEEE Humanoids 2026 Paper-to-Pipeline (Động cơ giữ chân hàng tuần)",
+    "description": "Quy trình 9 node chuyển hóa 5 bài báo khoa học tại IEEE Humanoids 2026 (bao gồm SAVIOR và bộ chỉ số thực nghiệm 3S: Stability, Safety, Speed) thành chuỗi video dọc 9:16 hàng tuần cho lãnh đạo doanh nghiệp trên LinkedIn và YouTube. Khóa tỷ lệ 9:16 -> 9:16 cho Veo 3.1 Lite 4s và tách chỉ dẫn Eleven v4.",
     "graph": {
       "nodes": [
         {
           "id": "ask-ieee-paper",
           "type": "ask",
-          "label": "Chon bai bao IEEE Humanoids 2026 & log 3S",
+          "label": "Chọn bài báo IEEE Humanoids 2026 & log 3S",
           "config": {
             "fields": [
               {
                 "key": "paper_title",
-                "question": "Chon 1 trong 5 bai bao IEEE Humanoids 2026 (vd. SAVIOR - Safe Whole-Body Control, Cross-Border VN-US Teleoperation, 3S Locomotion Telemetry)",
+                "question": "Chọn 1 trong 5 bài báo IEEE Humanoids 2026 (vd. SAVIOR - Safe Whole-Body Control, Cross-Border VN-US Teleoperation, 3S Locomotion Telemetry)",
                 "required": true
               },
               {
                 "key": "verified_lab_metrics",
-                "question": "Nhap so lieu thuc nghiem da kiem chung tu R&D (khong uoc doan; vd. do tre teleop, kha nang tu dung day, mo men 330 Nm, toc do 12 rad/s)",
+                "question": "Nhập số liệu thực nghiệm đã kiểm chứng từ R&D (không ước đoán; vd. độ trễ teleop, khả năng tự đứng dậy, mô men 330 Nm, tốc độ 12 rad/s)",
                 "required": true
               },
               {
                 "key": "target_buyer",
-                "question": "Doi tuong nguoi xem (CTO nha may, Doi tac Robotics My-Nhat, Truong khoa Dai hoc)",
+                "question": "Đối tượng người xem (CTO nhà máy, Đối tác Robotics Mỹ-Nhật, Trưởng khoa Đại học)",
                 "required": true
               }
             ]
@@ -35,12 +35,12 @@
         {
           "id": "media-lab-footage",
           "type": "media",
-          "label": "Khung hinh phong lab & bieu do 3S goc",
+          "label": "Khung hình phòng lab & biểu đồ 3S gốc",
           "config": {
             "sources": [
-              "brand/assets.json#ieee_teleop_vn_us (Khung hinh thuc nghiem dieu khien toan than xuyen luc dia VN-US)",
-              "brand/assets.json#motion2_front_studio_cad (Anh khoa hinh dang Motion 2)",
-              "brand/assets.json#minimotion_lab_stem (Anh khoa hinh dang MiniMotion 130 cm / 24 DoF)"
+              "brand/assets.json#ieee_teleop_vn_us (Khung hình thực nghiệm điều khiển toàn thân xuyên lục địa VN-US)",
+              "brand/assets.json#motion2_front_studio_cad (Ảnh khóa hình dáng Motion 2)",
+              "brand/assets.json#minimotion_lab_stem (Ảnh khóa hình dáng MiniMotion 130 cm / 24 DoF)"
             ]
           },
           "position": { "x": 60, "y": 600 }
@@ -48,39 +48,39 @@
         {
           "id": "text-exec-script",
           "type": "text",
-          "label": "Chuyen ngu khoa hoc sang kich ban B2B 9:16 (<= 8.000 ky tu)",
+          "label": "Chuyển ngữ khoa học sang kịch bản B2B 9:16 (<= 8.000 ký tự)",
           "config": {
             "refs": [
               {
                 "ref": "step:ask-ieee-paper",
                 "role": "Reference",
-                "caption": "Bai bao IEEE Humanoids 2026 va log thuc nghiem 3S"
+                "caption": "Bài báo IEEE Humanoids 2026 và log thực nghiệm 3S"
               }
             ],
-            "prompt": "Chuyen hoa noi dung tu @[Chon bai bao IEEE Humanoids 2026 & log 3S](step:ask-ieee-paper) thanh kich ban video ngan 9:16 hang tuan (30 giay, gom 1 hook ky thuat, 2 minh chung loi ich van hanh theo tru cot 3S, 1 CTA moi dang ky Pilot). Giu 100% trung thuc voi so lieu phong lab da nap, tuyet doi khong tu bia % hieu suat, khong dung tu ngu thoi phong. Tach ro truong spoken_dialogue (KHONG chua [...]) va truong voice_instructions. Gan nhan 'AI Concept Visualization' cho phan khung minh hoa. Tong do dai toi da 8.000 ky tu."
+            "prompt": "Chuyển hóa nội dung từ @[Chọn bài báo IEEE Humanoids 2026 & log 3S](step:ask-ieee-paper) thành kịch bản video ngắn 9:16 hàng tuần (30 giây, gồm 1 hook kỹ thuật, 2 minh chứng lợi ích vận hành theo trụ cột 3S, 1 CTA mời đăng ký Pilot). Giữ 100% trung thực với số liệu phòng lab đã nạp, tuyệt đối không tự bịa % hiệu suất, không dùng từ ngữ thổi phồng. Tách rõ trường spoken_dialogue (KHÔNG chứa [...]) và trường voice_instructions. Gắn nhãn 'AI Concept Visualization' cho phần khung minh họa. Tổng độ dài tối đa 8.000 ký tự."
           },
           "position": { "x": 420, "y": 300 }
         },
         {
           "id": "text-scientific-gate",
           "type": "text",
-          "label": "Cong kiem chung khoa hoc 0 credit (Scientific Truth Gate)",
+          "label": "Cổng kiểm chứng khoa học 0 credit (Scientific Truth Gate)",
           "config": {
             "refs": [
               {
                 "ref": "step:text-exec-script",
                 "role": "Reference",
-                "caption": "Kich ban executive reel can kiem chung"
+                "caption": "Kịch bản executive reel cần kiểm chứng"
               }
             ],
-            "prompt": "Kiem toan kich ban @[Chuyen ngu khoa hoc sang kich ban B2B 9:16 (<= 8.000 ky tu)](step:text-exec-script) theo 6 tieu chi khoa hoc: (1) Khong bia them con so ngoai log 3S va bai bao IEEE 2026; (2) Dung thong so Motion 2 (29 DoF, 330 Nm, tai 5-15 kg) hoac MiniMotion (130 cm, 24 DoF); (3) Khong chua tu cam 'tu chu 100%' hay 'thay the con nguoi'; (4) Truong spoken_dialogue sach 100%, khong chua dau ngoac vuong [...]; (5) Co nhan 'AI Concept Visualization'; (6) Do dai <= 8.000 ky tu. Neu dat toan bo, tra ve DUY NHAT dung 4 ky tu PASS (khong dau ngoac kep, khong markdown, khong giai thich). Neu co loi, tra ve FIX kem ma loi. Do dai toi da 4.000 ky tu."
+            "prompt": "Kiểm toán kịch bản @[Chuyển ngữ khoa học sang kịch bản B2B 9:16 (<= 8.000 ký tự)](step:text-exec-script) theo 6 tiêu chí khoa học: (1) Không bịa thêm con số ngoài log 3S và bài báo IEEE 2026; (2) Đúng thông số Motion 2 (29 DoF, 330 Nm, tải 5-15 kg) hoặc MiniMotion (130 cm, 24 DoF); (3) Không chứa từ cấm 'tự chủ 100%' hay 'thay thế con người'; (4) Trường spoken_dialogue sạch 100%, không chứa dấu ngoặc vuông [...]; (5) Có nhãn 'AI Concept Visualization'; (6) Độ dài <= 8.000 ký tự. Nếu đạt toàn bộ, trả về DUY NHẤT đúng 4 ký tự PASS (không dấu ngoặc kép, không markdown, không giải thích). Nếu có lỗi, trả về FIX kèm mã lỗi. Độ dài tối đa 4.000 ký tự."
           },
           "position": { "x": 780, "y": 300 }
         },
         {
           "id": "if-scientific-pass",
           "type": "if",
-          "label": "Dat cong kiem chung khoa hoc?",
+          "label": "Đạt cổng kiểm chứng khoa học?",
           "config": {
             "op": "equals",
             "ref": "@step:text-scientific-gate",
@@ -91,56 +91,56 @@
         {
           "id": "agent-scientific-fix",
           "type": "agent",
-          "label": "Bien tap lai theo chuan hoc thuat (max_auto_retries=2)",
+          "label": "Biên tập lại theo chuẩn học thuật (max_auto_retries=2)",
           "config": {
-            "prompt": "Nhanh else cua cong kiem chung khoa hoc. Loai bo moi con so chua kiem chung, chinh sua sai lech thong so tu @[Cong kiem chung khoa hoc 0 credit (Scientific Truth Gate)](step:text-scientific-gate), xoa chi dan [...] trong loi thoai. Toi da 2 lan tu sua truoc khi chuyen tac gia bai bao R&D hieu dinh."
+            "prompt": "Nhánh else của cổng kiểm chứng khoa học. Loại bỏ mọi con số chưa kiểm chứng, chỉnh sửa sai lệch thông số từ @[Cổng kiểm chứng khoa học 0 credit (Scientific Truth Gate)](step:text-scientific-gate), xóa chỉ dẫn [...] trong lời thoại. Tối đa 2 lần tự sửa trước khi chuyển tác giả bài báo R&D hiệu đính."
           },
           "position": { "x": 1140, "y": 40 }
         },
         {
           "id": "image-reel-keyframe-9x16",
           "type": "image",
-          "label": "Khung hinh dau Reel 9:16 (Seedream 5.5)",
+          "label": "Khung hình đầu Reel 9:16 (Seedream 5.5)",
           "config": {
             "refs": [
               {
                 "ref": "step:media-lab-footage",
                 "role": "Reference",
-                "caption": "Khung hinh phong lab goc va hinh dang robot khoa cung"
+                "caption": "Khung hình phòng lab gốc và hình dáng robot khóa cứng"
               }
             ],
             "count": 1,
             "aspectRatio": "9:16",
-            "prompt": "Tao khung hinh dau ty le doc 9:16 cho executive reel tuan nay tu @[Chuyen ngu khoa hoc sang kich ban B2B 9:16 (<= 8.000 ky tu)](step:text-exec-script) va @[Khung hinh phong lab & bieu do 3S goc](step:media-lab-footage). Khoa dung hinh dang Motion 2 / MiniMotion, chừa 15% mep tren va 35% mep duoi an toan cho phu de, gan nhan 'AI Concept Visualization'."
+            "prompt": "Tạo khung hình đầu tỷ lệ dọc 9:16 cho executive reel tuần này từ @[Chuyển ngữ khoa học sang kịch bản B2B 9:16 (<= 8.000 ký tự)](step:text-exec-script) và @[Khung hình phòng lab & biểu đồ 3S gốc](step:media-lab-footage). Khóa đúng hình dáng Motion 2 / MiniMotion, chừa 15% mép trên và 35% mép dưới an toàn cho phụ đề, gắn nhãn 'AI Concept Visualization'."
           },
           "position": { "x": 1520, "y": 180 }
         },
         {
           "id": "video-reel-4s-9x16",
           "type": "video",
-          "label": "Clip 4 giay 9:16 (Veo 3.1 Lite khoa 9:16 -> 9:16)",
+          "label": "Clip 4 giây 9:16 (Veo 3.1 Lite khóa 9:16 -> 9:16)",
           "config": {
             "refs": [
               {
                 "ref": "step:image-reel-keyframe-9x16",
                 "role": "Reference",
-                "caption": "Khung hinh dau 9:16 dong nhat ty le tranh letterbox"
+                "caption": "Khung hình đầu 9:16 đồng nhất tỷ lệ tránh letterbox"
               }
             ],
             "count": 1,
             "aspectRatio": "9:16",
             "durationSeconds": 4,
-            "prompt": "Video doc 9:16 thoi luong 4 giay bam sat khung hinh dau @[Khung hinh dau Reel 9:16 (Seedream 5.5)](step:image-reel-keyframe-9x16). Chuyen dong on dinh, mo phong chinh xac co che can bang toan than SAVIOR va chi so 3S, tuyet doi khong tao vien den letterbox."
+            "prompt": "Video dọc 9:16 thời lượng 4 giây bám sát khung hình đầu @[Khung hình đầu Reel 9:16 (Seedream 5.5)](step:image-reel-keyframe-9x16). Chuyển động ổn định, mô phỏng chính xác cơ chế cân bằng toàn thân SAVIOR và chỉ số 3S, tuyệt đối không tạo viền đen letterbox."
           },
           "position": { "x": 1900, "y": 180 }
         },
         {
           "id": "speech-exec-vo",
           "type": "speech",
-          "label": "Giong doc lanh dao hang tuan (Eleven v4)",
+          "label": "Giọng đọc lãnh đạo hàng tuần (Eleven v4)",
           "config": {
-            "prompt": "Giai ma thanh tuu IEEE Humanoids 2026 cua VinMotion. Tu thuat toan dieu khien toan than SAVIOR den he chi so 3S thuc nghiem, Motion 2 bien nang luc phong lab thanh ung dung van hanh an toan tai nha may va dich vu.",
-            "instructions": "Giong chuyen gia phan tich cong nghe, tram am, toc do deu, nhan ro ten thuat toan SAVIOR, IEEE Humanoids 2026 va 3S. Khong doc ghi chu ngoai kich ban."
+            "prompt": "Giải mã thành tựu IEEE Humanoids 2026 của VinMotion. Từ thuật toán điều khiển toàn thân SAVIOR đến hệ chỉ số 3S thực nghiệm, Motion 2 biến năng lực phòng lab thành ứng dụng vận hành an toàn tại nhà máy và dịch vụ.",
+            "instructions": "Giọng chuyên gia phân tích công nghệ tiếng Việt trầm ấm, tốc độ đều, nhấn rõ tên thuật toán SAVIOR, IEEE Humanoids 2026 và 3S. Không đọc ghi chú ngoài kịch bản."
           },
           "position": { "x": 1520, "y": 480 }
         }

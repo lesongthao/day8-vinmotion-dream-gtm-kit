@@ -57,6 +57,16 @@ test("Guardrail catches unseparated 40 kg payload, Snapdragon, 12h without swap,
   assert.equal(recheck.passed, true, `Repaired 40kg brief still failed: ${JSON.stringify(recheck.findings)}`);
 });
 
+test("Guardrail repairs standalone 100%, tu chu hoan toan, khong can con nguoi, and zero human to PASS", () => {
+  const badClaims =
+    "Motion 2 đạt 100% độ chính xác, tự chủ hoàn toàn, không cần con người và zero human supervision. (AI Concept Visualization)";
+  const first = evaluatePhysicalSpecGuardrail(badClaims);
+  assert.equal(first.passed, false);
+  assert.ok(first.findings.some((f) => f.ruleId === "CLAIM_ABSOLUTE_AUTONOMY"));
+  const second = evaluatePhysicalSpecGuardrail(first.repairedBrief);
+  assert.equal(second.passed, true, `Repaired claims still failed: ${JSON.stringify(second.findings)}`);
+});
+
 test("Guardrail catches MiniMotion wrong height (175 cm) and wrong DoF (29 DoF)", () => {
   const badMini = "MiniMotion cao 175 cm, nặng 38 kg, 29 DoF. (AI Concept Visualization)";
   const res = evaluatePhysicalSpecGuardrail(badMini);
@@ -65,14 +75,36 @@ test("Guardrail catches MiniMotion wrong height (175 cm) and wrong DoF (29 DoF)"
   assert.ok(ids.has("SPEC_MINIMOTION_DOF_MISMATCH"));
   assert.ok(res.repairedBrief.includes("130 cm"));
   assert.ok(res.repairedBrief.includes("24 DoF"));
+  const recheck = evaluatePhysicalSpecGuardrail(res.repairedBrief);
+  assert.equal(recheck.passed, true, `Repaired MiniMotion still failed: ${JSON.stringify(recheck.findings)}`);
 });
 
-test("Guardrail catches Zod > 12.000 chars cap and truncates safely", () => {
-  const huge = `${"Motion 2 29 DoF. ".repeat(800)} (AI Concept Visualization)`;
+test("Guardrail handles mixed Motion 2 folded dimensions (85 x 49 x 47 cm) and MiniMotion cleanly", () => {
+  const validMixed =
+    "Motion 2 gập gọn 85 x 49 x 47 cm, 29 DoF, và MiniMotion cao 130 cm, 24 DoF. (AI Concept Visualization)";
+  const cleanRes = evaluatePhysicalSpecGuardrail(validMixed);
+  assert.equal(cleanRes.passed, true, `False positive on folded dims: ${JSON.stringify(cleanRes.findings)}`);
+
+  const badMixed =
+    "Motion 2 gập gọn 85 x 49 x 47 cm, 29 DoF, và MiniMotion cao 175 cm, 24 DoF. (AI Concept Visualization)";
+  const badRes = evaluatePhysicalSpecGuardrail(badMixed);
+  assert.equal(badRes.passed, false);
+  assert.ok(badRes.findings.some((f) => f.ruleId === "SPEC_MINIMOTION_HEIGHT_MISMATCH"));
+  assert.ok(badRes.repairedBrief.includes("85 x 49 x 47 cm"));
+  assert.ok(badRes.repairedBrief.includes("130 cm"));
+  const recheck = evaluatePhysicalSpecGuardrail(badRes.repairedBrief);
+  assert.equal(recheck.passed, true, `Repaired mixed brief failed: ${JSON.stringify(recheck.findings)}`);
+});
+
+test("Guardrail truncates > 12.000 chars BEFORE appending disclosure/hot-swap so repaired output passes", () => {
+  const huge = `${"Motion 2 29 DoF chạy 10 giờ. ".repeat(500)}`;
   assert.ok(huge.length > 12000);
   const res = evaluatePhysicalSpecGuardrail(huge);
   assert.ok(res.findings.some((f) => f.ruleId === "ZOD_CHAR_LIMIT_RISK"));
-  assert.ok(res.repairedBrief.length <= 8050);
+  assert.ok(res.repairedBrief.length <= 8000);
+  assert.ok(res.repairedBrief.includes("AI Concept Visualization"));
+  const recheck = evaluatePhysicalSpecGuardrail(res.repairedBrief);
+  assert.equal(recheck.passed, true, `Repaired huge brief still failed: ${JSON.stringify(recheck.findings)}`);
 });
 
 test("ROI engine preserves 2-layer invariants and model shares sum to 100%", () => {

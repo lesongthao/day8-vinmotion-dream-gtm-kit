@@ -3,29 +3,29 @@
   "version": 1,
   "exportedAt": "2026-12-30T03:30:00.000Z",
   "workflow": {
-    "name": "VinMotion CES 2027 Booth #4901 x Qualcomm - Rapid LED & 4-Language Kit",
-    "description": "Quy trinh 10 node tac chien nhanh truoc CES 2027 (6-9/01/2027, Las Vegas Convention Center, Booth #4901 'Together with Qualcomm'). Xuat man hinh LED 16:9, social 9:16, am thanh 4 ngon ngu (EN/VI/JA/DE) bang Eleven v4 tach chi dan va dong goi xuat qua Zernio, Google Drive, Canva (luu y ro Vita Dream chua co ket noi LinkedIn goc).",
+    "name": "VinMotion CES 2027 Booth #4901 x Qualcomm - Bộ LED 16:9 & Âm thanh 4 ngôn ngữ",
+    "description": "Quy trình 10 node tác chiến nhanh trước CES 2027 (6 đến 9/01/2027, Las Vegas Convention Center, Booth #4901 'Together with Qualcomm'). Xuất màn hình LED 16:9, social 9:16, âm thanh 4 ngôn ngữ (EN/VI/JA/DE) bằng Eleven v4 tách sạch chỉ dẫn và đóng gói xuất qua Zernio, Google Drive, Canva (lưu ý rõ Vita Dream chưa có kết nối LinkedIn gốc).",
     "graph": {
       "nodes": [
         {
           "id": "ask-ces-event",
           "type": "ask",
-          "label": "Khai bao su kien CES 2027 Booth #4901",
+          "label": "Khai báo sự kiện CES 2027 Booth #4901",
           "config": {
             "fields": [
               {
                 "key": "event_booth",
-                "question": "Xac nhan gian hang & thoi gian (CES 2027, 6-9/01/2027, LVCC Booth #4901, Together with Qualcomm)",
+                "question": "Xác nhận gian hàng & thời gian (CES 2027, 6-9/01/2027, LVCC Booth #4901, Together with Qualcomm)",
                 "required": true
               },
               {
                 "key": "featured_hardware",
-                "question": "Doi tuong trung bay (Motion 2 Dragonwing IQ9/IQ10, MiniMotion 130 cm / 24 DoF, demo Teleop VN-US)",
+                "question": "Đối tượng trưng bày (Motion 2 Dragonwing IQ9/IQ10, MiniMotion 130 cm / 24 DoF, demo Teleop VN-US)",
                 "required": true
               },
               {
                 "key": "export_targets",
-                "question": "Kenh ban giao (LED 16:9 qua Google Drive, chinh hau ky Canva, lich dang Social qua Zernio vi chua co LinkedIn goc)",
+                "question": "Kênh bàn giao (LED 16:9 qua Google Drive, chỉnh hậu kỳ Canva, lịch đăng Social qua Zernio vì chưa có LinkedIn gốc)",
                 "required": true
               }
             ]
@@ -35,12 +35,12 @@
         {
           "id": "media-ces-anchors",
           "type": "media",
-          "label": "Anchor CES: Anh live Booth & Logo doi tac",
+          "label": "Anchor CES: Ảnh live Booth & Phần cứng gốc",
           "config": {
             "sources": [
-              "brand/assets.json#ces2027_qualcomm_banner (Thong bao chinh thuc CES 2027 Booth #4901 Together with Qualcomm)",
-              "brand/assets.json#motion2_front_studio_cad (Anh studio Motion 2 khoa hinh dang 1.632 mm)",
-              "brand/assets.json#qualcomm_dragonwing_lockup (Logo dong thuong hieu Qualcomm Dragonwing IQ9/IQ10)"
+              "brand/assets.json#ces2027_qualcomm_banner (Thông báo chính thức CES 2027 Booth #4901 Together with Qualcomm)",
+              "brand/assets.json#motion2_front_studio_cad (Ảnh studio Motion 2 khóa hình dáng 1.632 mm)",
+              "brand/assets.json#minimotion_lab_stem (Ảnh khóa hình dáng MiniMotion 130 cm / 24 DoF)"
             ]
           },
           "position": { "x": 60, "y": 620 }
@@ -48,23 +48,23 @@
         {
           "id": "text-ces-gate",
           "type": "text",
-          "label": "Cong kiem toan dong thuong hieu Qualcomm & Booth #4901 (0 cr)",
+          "label": "Cổng kiểm toán đồng thương hiệu Qualcomm & Booth #4901 (0 cr)",
           "config": {
             "refs": [
               {
                 "ref": "step:ask-ces-event",
                 "role": "Reference",
-                "caption": "Thong tin gian hang CES 2027 va phan cung trung bay"
+                "caption": "Thông tin gian hàng CES 2027 và phần cứng trưng bày"
               }
             ],
-            "prompt": "Kiem tra toan bo yeu cau trong @[Khai bao su kien CES 2027 Booth #4901](step:ask-ces-event) theo 6 quy tac dong thuong hieu: (1) Dung so gian hang Booth #4901 tai Las Vegas Convention Center, 6-9/01/2027; (2) Ghi dung Qualcomm Dragonwing IQ9/IQ10 (khong ghi Snapdragon); (3) Dung thong so Motion 2 (29 DoF, 330 Nm, 63 kg, 5 kg / 15 kg) va MiniMotion (130 cm, 38 kg, 24 DoF); (4) Khong ghi claim tuyet doi 100%; (5) Khong chua [...] trong loi thoai; (6) Ghi nhan ro kenh LinkedIn phai xuat qua Zernio hoac Google Drive vi Dream chua co native LinkedIn connector. Neu dat 100% quy tac, tra ve DUY NHAT dung 4 ky tu PASS (khong dau ngoac kep, khong markdown, khong giai thich). Neu sai, tra ve FIX kem danh sach muc can sua. Do dai toi da 4.000 ky tu."
+            "prompt": "Kiểm tra toàn bộ yêu cầu trong @[Khai báo sự kiện CES 2027 Booth #4901](step:ask-ces-event) theo 6 quy tắc đồng thương hiệu: (1) Đúng số gian hàng Booth #4901 tại Las Vegas Convention Center, 6-9/01/2027; (2) Ghi đúng Qualcomm Dragonwing IQ9/IQ10 (không ghi Snapdragon); (3) Đúng thông số Motion 2 (29 DoF, 330 Nm, 63 ± 1 kg, 5 kg / 15 kg) và MiniMotion (130 cm, 38 kg, 24 DoF); (4) Không ghi claim tuyệt đối 100%; (5) Không chứa [...] trong lời thoại; (6) Ghi nhận rõ kênh LinkedIn phải xuất qua Zernio hoặc Google Drive vì Dream chưa có native LinkedIn connector. Nếu đạt 100% quy tắc, trả về DUY NHẤT đúng 4 ký tự PASS (không dấu ngoặc kép, không markdown, không giải thích). Nếu sai, trả về FIX kèm danh sách mục cần sửa. Độ dài tối đa 4.000 ký tự."
           },
           "position": { "x": 460, "y": 300 }
         },
         {
           "id": "if-ces-pass",
           "type": "if",
-          "label": "Cong dat chuan dong thuong hieu CES?",
+          "label": "Cổng đạt chuẩn đồng thương hiệu CES?",
           "config": {
             "op": "equals",
             "ref": "@step:text-ces-gate",
@@ -75,58 +75,58 @@
         {
           "id": "agent-ces-repair",
           "type": "agent",
-          "label": "Hieu chinh ten chip & thong tin Booth (max_auto_retries=2)",
+          "label": "Hiệu chỉnh tên chip & thông tin Booth (max_auto_retries=2)",
           "config": {
-            "prompt": "Nhanh else khi cong kiem toan CES tra ve FIX. Sua dung ten nen tang Qualcomm Dragonwing IQ9/IQ10, so gian hang Booth #4901, thong so Motion 2 (29 DoF) va MiniMotion (130 cm, 24 DoF) dua tren starter-pack/vinmotion_brand_guidelines.md. Gioi han toi da 2 lan tu sua truoc khi bao nhom Su kien duyet tay."
+            "prompt": "Nhánh else khi cổng kiểm toán CES trả về FIX. Sửa đúng tên nền tảng Qualcomm Dragonwing IQ9/IQ10, số gian hàng Booth #4901, thông số Motion 2 (29 DoF) và MiniMotion (130 cm, 24 DoF) dựa trên starter-pack/vinmotion_brand_guidelines.md. Giới hạn tối đa 2 lần tự sửa trước khi báo nhóm Sự kiện duyệt tay."
           },
           "position": { "x": 840, "y": 40 }
         },
         {
           "id": "image-ces-led-16x9",
           "type": "image",
-          "label": "Man hinh LED Gian hang 16:9 (Seedream 5.5)",
+          "label": "Màn hình LED Gian hàng 16:9 (Seedream 5.5)",
           "config": {
             "refs": [
               {
                 "ref": "step:media-ces-anchors",
                 "role": "Reference",
-                "caption": "Anh studio Motion 2 va bo nhan dien CES 2027 x Qualcomm"
+                "caption": "Ảnh studio Motion 2 và bộ nhận diện CES 2027 x Qualcomm"
               }
             ],
             "count": 1,
             "aspectRatio": "16:9",
-            "prompt": "Thiet ke hinh nen man hinh LED gian hang ty le 16:9 cho CES 2027 Booth #4901 (Las Vegas Convention Center) dua tren @[Anchor CES: Anh live Booth & Logo doi tac](step:media-ces-anchors). Giu nguyen khung co khi Motion 2 chuan 1.632 mm dat lech phai, chua 45% khoang thoang ben trai cho cum chu thong so 29 DoF, 330 Nm, Qualcomm Dragonwing IQ9/IQ10 va nhan 'AI Concept Visualization'."
+            "prompt": "Thiết kế hình nền màn hình LED gian hàng tỷ lệ 16:9 cho CES 2027 Booth #4901 (Las Vegas Convention Center) dựa trên @[Anchor CES: Ảnh live Booth & Phần cứng gốc](step:media-ces-anchors). Giữ nguyên khung cơ khí Motion 2 chuẩn 1.632 mm đặt lệch phải, chừa 45% khoảng thoáng bên trái cho cụm chữ thông số 29 DoF, 330 Nm, Qualcomm Dragonwing IQ9/IQ10 và nhãn 'AI Concept Visualization'."
           },
           "position": { "x": 1240, "y": 140 }
         },
         {
           "id": "image-ces-social-9x16",
           "type": "image",
-          "label": "An pham Social doc 9:16 (LinkedIn / Shorts)",
+          "label": "Ấn phẩm Social dọc 9:16 (LinkedIn / Shorts)",
           "config": {
             "refs": [
               {
                 "ref": "step:media-ces-anchors",
                 "role": "Reference",
-                "caption": "Anh studio Motion 2 va nhan dien Booth #4901"
+                "caption": "Ảnh studio Motion 2 và nhận diện Booth #4901"
               }
             ],
             "count": 1,
             "aspectRatio": "9:16",
-            "prompt": "Thiet ke khung hinh doc 9:16 an toan Safe-Zone (chua 15% tren, 35% duoi, 25% mep phai) cho bai dang CES 2027 Booth #4901 Together with Qualcomm tu @[Anchor CES: Anh live Booth & Logo doi tac](step:media-ces-anchors). Khoa hinh dang Motion 2 va MiniMotion 130 cm, anh sang trien lam cong nghe chuyen nghiep, co nhan 'AI Concept Visualization'."
+            "prompt": "Thiết kế khung hình dọc 9:16 an toàn Safe-Zone (chừa 15% trên, 35% dưới, 25% mép phải) cho bài đăng CES 2027 Booth #4901 Together with Qualcomm từ @[Anchor CES: Ảnh live Booth & Phần cứng gốc](step:media-ces-anchors). Khóa hình dáng Motion 2 và MiniMotion 130 cm, ánh sáng triển lãm công nghệ chuyên nghiệp, có nhãn 'AI Concept Visualization'."
           },
           "position": { "x": 1240, "y": 460 }
         },
         {
           "id": "foreach-ces-langs",
           "type": "foreach",
-          "label": "Lap thuyet minh 4 ngon ngu gian hang (EN/VI/JA/DE)",
+          "label": "Lặp thuyết minh 4 ngôn ngữ gian hàng (EN/VI/JA/DE)",
           "config": {
             "over": [
-              "English (EN): Welcome to CES 2027 Booth 4901 Together with Qualcomm. Meet VinMotion Motion 2 with 29 degrees of freedom, 330 Nm knee torque, hot-swap battery under 60 seconds, and on-device Physical AI powered by Qualcomm Dragonwing.",
-              "Tieng Viet (VI): Chao mung den gian hang 4901 tai CES 2027 cung Qualcomm. Kham pha robot hinh nguoi Motion 2 voi 29 bac tu do, mo men 330 Nm, thay pin nong duoi 60 giay va nen tang Qualcomm Dragonwing.",
-              "Japanese (JA): CES 2027 Booth 4901 ni youkoso. VinMotion Motion 2 wa 29 jiyudo, 330 Nm, 60 byou miman hot-swap battery, Qualcomm Dragonwing tousai no Physical AI robot desu.",
-              "German (DE): Willkommen an Stand 4901 auf der CES 2027 gemeinsam mit Qualcomm. Entdecken Sie VinMotion Motion 2 mit 29 Freiheitsgraden, 330 Nm Drehmoment und Batteriewechsel unter 60 Sekunden."
+              "Welcome to CES 2027 Booth 4901 Together with Qualcomm. Meet VinMotion Motion 2 with 29 degrees of freedom, 330 Nm knee torque, hot-swap battery under 60 seconds, and on-device Physical AI powered by Qualcomm Dragonwing.",
+              "Chào mừng đến gian hàng 4901 tại CES 2027 cùng Qualcomm. Khám phá robot hình người Motion 2 với 29 bậc tự do, mô men khớp gối 330 Nm, thay pin nóng dưới 60 giây và nền tảng Qualcomm Dragonwing.",
+              "CES 2027 ブース4901へようこそ。Qualcomm Dragonwing を搭載した VinMotion Motion 2 は、29自由度、膝トルク330 Nm、60秒未満のホットスワップバッテリー交換を実現します。",
+              "Willkommen an Stand 4901 auf der CES 2027 gemeinsam mit Qualcomm. Entdecken Sie VinMotion Motion 2 mit 29 Freiheitsgraden, 330 Nm Drehmoment, Batteriewechsel unter 60 Sekunden und Qualcomm Dragonwing."
             ]
           },
           "position": { "x": 1240, "y": 780 }
@@ -134,20 +134,20 @@
         {
           "id": "speech-ces-vo",
           "type": "speech",
-          "label": "Am thanh Eleven v4 da ngon ngu (sach chi dan)",
+          "label": "Âm thanh Eleven v4 đa ngôn ngữ (sạch chỉ dẫn)",
           "parentId": "foreach-ces-langs",
           "config": {
             "prompt": "@step:item",
-            "instructions": "Doc ro rang, toc do vua phai cho moi truong trien lam on ao, phat am chuan thuat ngu VinMotion, Motion 2, Qualcomm Dragonwing va Booth 4901. Khong doc chu thich ngoai noi dung chinh."
+            "instructions": "Đọc đúng ngôn ngữ bản xứ của từng câu thoại, tốc độ vừa phải rõ ràng cho môi trường triển lãm đông người, phát âm chuẩn VinMotion, Motion 2, Qualcomm Dragonwing và Booth 4901. Tuyệt đối không đọc thêm chú thích."
           },
           "position": { "x": 40, "y": 110 }
         },
         {
           "id": "agent-ces-export",
           "type": "agent",
-          "label": "Dong goi xuat Zernio / Google Drive / Canva",
+          "label": "Đóng gói xuất Zernio / Google Drive / Canva",
           "config": {
-            "prompt": "Dong goi tron bo tai san tu @[Man hinh LED Gian hang 16:9 (Seedream 5.5)](step:image-ces-led-16x9), @[An pham Social doc 9:16 (LinkedIn / Shorts)](step:image-ces-social-9x16) va @[Lap thuyet minh 4 ngon ngu gian hang (EN/VI/JA/DE)](step:foreach-ces-langs) thanh goi ban giao CES 2027. Ghi chu ro tuyen xuat thuc te: (1) Dong bo file LED 16:9 va 4 file am thanh len Google Drive cho doi thi cong gian hang; (2) Mo nhanh khung 9:16 trong Canva neu can chen ma QR Booth #4901; (3) Lich dang LinkedIn va YouTube phai di qua Zernio hoac tai thu cong tu Drive vi Vita Dream hien chua ho tro native LinkedIn connector."
+            "prompt": "Đóng gói trọn bộ tài sản từ @[Màn hình LED Gian hàng 16:9 (Seedream 5.5)](step:image-ces-led-16x9), @[Ấn phẩm Social dọc 9:16 (LinkedIn / Shorts)](step:image-ces-social-9x16) và @[Lặp thuyết minh 4 ngôn ngữ gian hàng (EN/VI/JA/DE)](step:foreach-ces-langs) thành gói bàn giao CES 2027. Ghi chú rõ tuyến xuất thực tế: (1) Đồng bộ tệp LED 16:9 và 4 tệp âm thanh lên Google Drive cho đội thi công gian hàng; (2) Mở nhanh khung 9:16 trong Canva nếu cần chèn mã QR Booth #4901; (3) Lịch đăng LinkedIn và YouTube phải đi qua Zernio hoặc tải thủ công từ Drive vì Vita Dream hiện chưa hỗ trợ native LinkedIn connector."
           },
           "position": { "x": 1760, "y": 460 }
         }

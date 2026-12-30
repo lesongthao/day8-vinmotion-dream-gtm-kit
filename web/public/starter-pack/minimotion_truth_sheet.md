@@ -1,16 +1,16 @@
 # MiniMotion Verified Hardware Truth Sheet
 
-Nguon thong so khoa cung cho dong robot hinh nguoi co nho MiniMotion (giao duc STEM, phong lab dai hoc, nghien cuu thuat toan va dong hanh tuong tac).
+Nguồn thông số khóa cứng cho dòng robot hình người cỡ nhỏ MiniMotion (giáo dục STEM, phòng lab đại học, nghiên cứu thuật toán và đồng hành tương tác).
 
-| Hang muc | Thong so da xac thuc | Luu y khi tao hinh va viet copy tren Dream |
+| Hạng mục | Thông số đã xác thực | Lưu ý khi tạo hình và viết copy trên Dream |
 | --- | --- | --- |
-| Ten san pham | VinMotion MiniMotion | Phan tach ro rang voi Motion 2 |
-| Chieu cao | 130 cm | Giu dung ty le 1,3 m so voi sinh vien va ban thi nghiem |
-| Khoi luong | 38 kg | Nhe hon Motion 2 (63 kg), de bo tri trong phong lab |
-| So bac tu do (DoF) | 24 DoF | Cam nham voi 29 DoF cua Motion 2 |
-| Toc do di chuyen | 3 den 4 km/h | Mo ta di chuyen linh hoat, can bang dong an toan |
-| Thoi luong pin | Khoang 2 gio (~2h) | Phu hop tiet thuc hanh 90 phut tai truong dai hoc |
-| Nang luc van dong | Leo bac, bat nhay, tu dung day sau nga | Nhan manh tinh an toan khi tuong tac gan nguoi |
-| Ung dung muc tieu | Giao duc STEM, phong lab dai hoc, nghien cuu, dong hanh | Giu chat lieu co khi nghiem tuc, tranh ve nhu do choi nhua |
-| He sinh thai du lieu | Ho tro khung thu du lieu Human-in-the-Loop | Phuc vu giang vien, nghien cuu sinh AI & Robotics |
-| Nhan minh bach bat buoc | AI Concept Visualization | Bat buoc tren moi khung hinh mo phong boi canh truong hoc |
+| Tên sản phẩm | VinMotion MiniMotion | Phân tách rõ ràng với Motion 2 |
+| Chiều cao | 130 cm | Giữ đúng tỷ lệ 1,3 m so với sinh viên và bàn thí nghiệm |
+| Khối lượng | 38 kg | Nhẹ hơn Motion 2 (63 ± 1 kg), dễ bố trí trong phòng lab |
+| Số bậc tự do (DoF) | 24 DoF | Cấm nhầm với 29 DoF của Motion 2 |
+| Tốc độ di chuyển | 3 đến 4 km/h | Mô tả di chuyển linh hoạt, cân bằng động an toàn |
+| Thời lượng pin | Khoảng 2 giờ (~2h) | Phù hợp tiết thực hành 90 phút tại trường đại học |
+| Năng lực vận động | Leo bậc, bật nhảy, tự đứng dậy sau ngã | Nhấn mạnh tính an toàn khi tương tác gần người |
+| Ứng dụng mục tiêu | Giáo dục STEM, phòng lab đại học, nghiên cứu, đồng hành | Giữ chất liệu cơ khí nghiêm túc, tránh vẽ như đồ chơi nhựa |
+| Hệ sinh thái dữ liệu | Hỗ trợ khung thu dữ liệu Human-in-the-Loop | Phục vụ giảng viên, nghiên cứu sinh AI & Robotics |
+| Nhãn minh bạch bắt buộc | AI Concept Visualization | Bắt buộc trên mọi khung hình mô phỏng bối cảnh trường học |

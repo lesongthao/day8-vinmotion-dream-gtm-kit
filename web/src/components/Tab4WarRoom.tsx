@@ -24,13 +24,15 @@ export function Tab4WarRoom({ onJumpTab }: Tab4WarRoomProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <SectionHeader
-        kicker="Tab 4: Phòng tác chiến sáng thứ Năm (6 ngày trước CES 2027)"
-        title="Mở link là trình bày sống, hóa giải 6 nhóm phản biện và chốt Pilot 30 ngày ngay tại bàn họp"
-        description="Kịch bản 60 phút có câu mở lời chuẩn kỹ sư, 6 thẻ đối đáp gắn nút nhảy thẳng sang bằng chứng sống, bộ chọn cấu hình Motion 2 (lấp lỗ hổng chưa có bộ chọn gói trên vinmotion.net) và bản in 1 trang."
-      />
+      <div className="no-print">
+        <SectionHeader
+          kicker="Tab 4: Phòng tác chiến sáng thứ Năm (6 ngày trước CES 2027)"
+          title="Mở link là trình bày sống, hóa giải 6 nhóm phản biện và chốt Pilot 30 ngày ngay tại bàn họp"
+          description="Kịch bản 60 phút có câu mở lời chuẩn kỹ sư, 6 thẻ đối đáp gắn nút nhảy thẳng sang bằng chứng sống, bộ chọn cấu hình Motion 2 (lấp lỗ hổng chưa có bộ chọn gói trên vinmotion.net) và bản in 1 trang."
+        />
+      </div>
 
-      <section className="neo-card p-5 sm:p-6">
+      <section className="no-print neo-card p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xl font-extrabold text-black">Kịch bản điều hành 60 phút buổi gặp sáng thứ Năm</h3>
           <NeoBadge tone="yellow">4 chặng tác chiến trực tiếp</NeoBadge>
@@ -68,7 +70,7 @@ export function Tab4WarRoom({ onJumpTab }: Tab4WarRoomProps) {
         </div>
       </section>
 
-      <section className="neo-card p-5 sm:p-6">
+      <section className="no-print neo-card p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <NeoBadge tone="green">Tiện ích bổ trợ thực chiến: Giải quyết thiếu bộ chọn gói trên vinmotion.net</NeoBadge>
@@ -187,7 +189,7 @@ export function Tab4WarRoom({ onJumpTab }: Tab4WarRoomProps) {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4">
+      <section className="no-print flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-xl font-extrabold text-black">6 Thẻ đối đáp phản biện theo từng vai trò (Bấm nhảy thẳng tới bằng chứng)</h3>
           <NeoBadge tone="red">Chuẩn tư duy kỹ thuật R&D</NeoBadge>

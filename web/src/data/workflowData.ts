@@ -110,7 +110,7 @@ export const STARTER_PACK_ITEMS: StarterPackItem[] = [
     publicPath: "starter-pack/vinmotion_brand_guidelines.md",
     category: "Quy chuẩn truyền thông Physical AI",
     solvesGap: "Đáp ứng yêu cầu kiểm duyệt gắt gao của R&D, Pháp chế và Qualcomm",
-    summary: "Quy tắc Tach 2 lớp Niềm tin, bắt buộc nhãn AI Concept Visualization, danh sách cụm từ cấm và quy chuẩn đồng thương hiệu Booth #4901.",
+    summary: "Quy tắc Tách 2 lớp Niềm tin, bắt buộc nhãn AI Concept Visualization, danh sách cụm từ cấm và quy chuẩn đồng thương hiệu Booth #4901.",
     formatLabel: "Markdown",
   },
   {

@@ -20,6 +20,9 @@ export interface GuardrailEvaluation {
 }
 
 const MAX_ZOD_SAFE_CHARS = 12000;
+const STAGE_BRACKET_RE = /\[[^\]\n]{1,160}\]/;
+const STAGE_BRACKET_GLOBAL_RE = /\[[^\]\n]{1,160}\]\s*/g;
+const FOLDED_BOX_RE = /\d+(?:[.,]\d+)?\s*[x×]\s*\d+(?:[.,]\d+)?\s*[x×]\s*\d+(?:[.,]\d+)?\s*cm\b/gi;
 
 function checkPayloadRule(text: string): GuardrailFinding | null {
   const matches = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilogram)/gi)];
@@ -76,10 +79,14 @@ function checkDofAndHeightRules(text: string): GuardrailFinding[] {
   }
 
   if (mentionsMini) {
-    const cmMatches = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*cm\b/gi)];
-    const mMatches = [...text.matchAll(/(\d+[.,]\d+)\s*m\b/gi)];
+    const withoutFolded = text.replace(FOLDED_BOX_RE, "");
+    const cmMatches = [...withoutFolded.matchAll(/(\d+(?:[.,]\d+)?)\s*cm\b/gi)];
+    const mMatches = [...withoutFolded.matchAll(/(\d+[.,]\d+)\s*m\b/gi)];
     const wrongCm = cmMatches.find((m) => Math.round(Number(m[1].replace(",", "."))) !== 130);
-    const wrongM = mMatches.find((m) => Math.abs(Number(m[1].replace(",", ".")) - 1.3) > 0.05 && Math.abs(Number(m[1].replace(",", ".")) - 1.63) > 0.05);
+    const wrongM = mMatches.find((m) => {
+      const val = Number(m[1].replace(",", "."));
+      return Math.abs(val - 1.3) > 0.05 && Math.abs(val - 1.63) > 0.05;
+    });
     if (wrongCm || wrongM) {
       const badVal = wrongCm ? `${wrongCm[1]} cm` : `${wrongM?.[1]} m`;
       out.push({
@@ -133,7 +140,7 @@ function checkRuntimeChipAndClaims(text: string): GuardrailFinding[] {
     });
   }
 
-  if (/\[[^\]]{2,80}\]/.test(text)) {
+  if (STAGE_BRACKET_RE.test(text)) {
     out.push({
       ruleId: "TTS_STAGE_DIRECTION_LEAK",
       severity: "COST_RISK",
@@ -168,13 +175,33 @@ function checkRuntimeChipAndClaims(text: string): GuardrailFinding[] {
   return out;
 }
 
+function repairMiniMotionHeight(text: string): string {
+  const placeholders: string[] = [];
+  const protectedText = text.replace(FOLDED_BOX_RE, (match) => {
+    placeholders.push(match);
+    return `__FOLDED_DIM_${placeholders.length - 1}__`;
+  });
+
+  const fixed = protectedText
+    .replace(/(\d+(?:[.,]\d+)?)\s*cm\b/gi, (match, numStr: string) => {
+      return Math.round(Number(numStr.replace(",", "."))) !== 130 ? "130 cm" : match;
+    })
+    .replace(/(\d+[.,]\d+)\s*m\b/gi, (match, numStr: string) => {
+      const val = Number(numStr.replace(",", "."));
+      if (Math.abs(val - 1.3) <= 0.05 || Math.abs(val - 1.63) <= 0.05) return match;
+      return "1,3 m (130 cm)";
+    });
+
+  return fixed.replace(/__FOLDED_DIM_(\d+)__/g, (_, idx: string) => placeholders[Number(idx)] ?? "");
+}
+
 function buildRepairedBrief(raw: string, findings: GuardrailFinding[]): string {
   let fixed = raw.trim();
   if (!fixed) {
     return "Chưa có nội dung đầu vào để kiểm tra.";
   }
 
-  fixed = fixed.replace(/\[[^\]]{2,80}\]\s*/g, "");
+  fixed = fixed.replace(STAGE_BRACKET_GLOBAL_RE, "");
   fixed = fixed.replace(/snapdragon(?:\s+[a-z0-9-]+)?/gi, "Qualcomm Dragonwing IQ9/IQ10");
   const separatesWholeBody = /toàn thân|whole[-\s]?body|structural|chịu lực khung/i.test(fixed);
   fixed = fixed.replace(/(\d+(?:[.,]\d+)?)\s*(?:kg|kilogram)/gi, (match, numStr: string) => {
@@ -194,18 +221,24 @@ function buildRepairedBrief(raw: string, findings: GuardrailFinding[]): string {
     return match;
   });
 
-  if (mentionsMiniOnly) {
-    fixed = fixed.replace(/(\d+(?:[.,]\d+)?)\s*cm\b/gi, (match, numStr: string) => {
-      return Math.round(Number(numStr.replace(",", "."))) !== 130 ? "130 cm" : match;
-    });
-    fixed = fixed.replace(/(\d+[.,]\d+)\s*m\b/gi, (match, numStr: string) => {
-      const val = Number(numStr.replace(",", "."));
-      return Math.abs(val - 1.3) > 0.05 ? "1,3 m (130 cm)" : match;
-    });
+  if (findings.some((f) => f.ruleId === "SPEC_MINIMOTION_HEIGHT_MISMATCH")) {
+    fixed = repairMiniMotionHeight(fixed);
   }
 
-  fixed = fixed.replace(/tự chủ\s*100\s*%|hoàn toàn tự chủ\s*100\s*%|100\s*%\s*tự chủ/gi, "hỗ trợ vận hành an toàn có giám sát Human-in-the-Loop");
-  fixed = fixed.replace(/thay thế toàn bộ công nhân|không cần con người giám sát/gi, "bổ sung nhân lực kỹ thuật và phối hợp an toàn cùng con người");
+  fixed = fixed.replace(
+    /hoàn toàn tự chủ\s*100\s*%|tự chủ\s*100\s*%|100\s*%\s*tự chủ|tự chủ hoàn toàn/gi,
+    "hỗ trợ vận hành an toàn có giám sát Human-in-the-Loop"
+  );
+  fixed = fixed.replace(
+    /thay thế toàn bộ công nhân|không cần con người giám sát|không cần con người|zero human(?:\s+supervision)?/gi,
+    "bổ sung nhân lực kỹ thuật và phối hợp an toàn cùng con người"
+  );
+  fixed = fixed.replace(/100\s*%/g, "mức tin cậy cao theo kiểm định thực địa");
+
+  // Nén dưới ngưỡng an toàn Zod trước khi gắn hậu tố thay pin & nhãn AI để không bị cắt mất
+  if (fixed.length > MAX_ZOD_SAFE_CHARS) {
+    fixed = `${fixed.slice(0, 7700).trimEnd()}... (đã nén dưới ngưỡng 8.000 ký tự)`;
+  }
 
   if (findings.some((f) => f.ruleId === "SPEC_RUNTIME_WITHOUT_HOTSWAP")) {
     fixed = `${fixed.replace(/[.\s]+$/, "")} (pin 2 đến 3 giờ kèm thay pin nóng dưới 60 giây).`;
@@ -213,10 +246,6 @@ function buildRepairedBrief(raw: string, findings: GuardrailFinding[]): string {
 
   if (!/ai concept visualization/i.test(fixed)) {
     fixed = `${fixed.replace(/[.\s]+$/, "")}. (AI Concept Visualization)`;
-  }
-
-  if (fixed.length > MAX_ZOD_SAFE_CHARS) {
-    fixed = `${fixed.slice(0, 7960)}... (đã nén dưới ngưỡng 8.000 ký tự)`;
   }
 
   return fixed.replace(/\s{2,}/g, " ").trim();
