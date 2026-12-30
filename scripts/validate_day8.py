@@ -45,6 +45,14 @@ EXPECTED_LIVE_PROOFS: tuple[str, ...] = (
     "dream_workflows_list_live.png",
 )
 
+EXPECTED_AUDIT_HIGHLIGHTS: tuple[str, ...] = (
+    "minimotion_empty_page.png",
+    "vi_broken_locale.png",
+    "contact_zero_forms.png",
+    "careers_raas_clue.png",
+    "dream_rd_zero_robotics.png",
+)
+
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 ASSET_REF_RE = re.compile(r"brand/assets\.json#([a-zA-Z0-9_-]+)")
@@ -219,26 +227,26 @@ def validate_assets_and_manifest(public_dir: Path) -> tuple[list[str], set[str]]
     return errors, manifest_keys
 
 
-def validate_live_proofs(public_dir: Path) -> list[str]:
-    """Kiểm tra 3 ảnh chụp bằng chứng nạp sống trên canvas `dream.vita.day` tồn tại, đúng PNG và đủ độ phân giải."""
+def validate_png_folder(public_dir: Path, folder_name: str, expected_files: tuple[str, ...]) -> list[str]:
+    """Kiểm tra thư mục ảnh PNG bằng chứng tồn tại, đúng chữ ký IHDR và đủ độ phân giải."""
     errors: list[str] = []
-    proof_dir = public_dir / "live_proof"
-    for fname in EXPECTED_LIVE_PROOFS:
-        fpath = proof_dir / fname
+    target_dir = public_dir / folder_name
+    for fname in expected_files:
+        fpath = target_dir / fname
         if not fpath.is_file() or fpath.stat().st_size == 0:
-            errors.append(f"Thiếu hoặc rỗng ảnh bằng chứng nạp sống: live_proof/{fname}")
+            errors.append(f"Thiếu hoặc rỗng ảnh bằng chứng: {folder_name}/{fname}")
             continue
         try:
             head = fpath.read_bytes()[:24]
         except OSError as exc:
-            errors.append(f"Không đọc được ảnh bằng chứng live_proof/{fname}: {exc}")
+            errors.append(f"Không đọc được ảnh {folder_name}/{fname}: {exc}")
             continue
         if len(head) < 24 or head[:8] != PNG_MAGIC or head[12:16] != b"IHDR":
-            errors.append(f"Ảnh bằng chứng live_proof/{fname} không đúng định dạng PNG/IHDR")
+            errors.append(f"Ảnh {folder_name}/{fname} không đúng định dạng PNG/IHDR")
             continue
         width, height = struct.unpack(">II", head[16:24])
         if width < 640 or height < 360:
-            errors.append(f"Ảnh bằng chứng live_proof/{fname} độ phân giải quá nhỏ ({width}x{height})")
+            errors.append(f"Ảnh {folder_name}/{fname} độ phân giải quá nhỏ ({width}x{height})")
     return errors
 
 
@@ -260,7 +268,8 @@ def main() -> int:
     wf_dir = public_dir / "workflows"
 
     all_errors, manifest_keys = validate_assets_and_manifest(public_dir)
-    all_errors.extend(validate_live_proofs(public_dir))
+    all_errors.extend(validate_png_folder(public_dir, "live_proof", EXPECTED_LIVE_PROOFS))
+    all_errors.extend(validate_png_folder(public_dir, "audit_highlights", EXPECTED_AUDIT_HIGHLIGHTS))
     for wf_name, expected_nodes in EXPECTED_WORKFLOWS.items():
         all_errors.extend(validate_single_workflow(wf_dir / wf_name, expected_nodes, manifest_keys))
     all_errors.extend(validate_line_budgets(root / "web" / "src"))
@@ -273,7 +282,11 @@ def main() -> int:
 
     print("KIỂM ĐỊNH DAY 8 ĐẠT 100%:")
     print(f"  - 3 tệp pam.workflow v1 hợp lệ tuyệt đối ({sum(EXPECTED_WORKFLOWS.values())} nodes tổng cộng)")
-    print(f"  - {len(EXPECTED_DEMOS)} ảnh demo, {len(EXPECTED_STARTER_PACK)} tệp Starter Pack, {len(EXPECTED_LIVE_PROOFS)} ảnh live_proof và {len(manifest_keys)} khóa manifest khớp 100%")
+    print(
+        f"  - {len(EXPECTED_DEMOS)} ảnh demo, {len(EXPECTED_STARTER_PACK)} tệp Starter Pack, "
+        f"{len(EXPECTED_LIVE_PROOFS)} ảnh live_proof, {len(EXPECTED_AUDIT_HIGHLIGHTS)} ảnh audit_highlights "
+        f"và {len(manifest_keys)} khóa manifest khớp 100%"
+    )
     print("  - 100% tệp logic trong web/src/ đều <= 400 dòng")
     return 0
 

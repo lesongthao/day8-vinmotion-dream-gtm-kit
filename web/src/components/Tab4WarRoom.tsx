@@ -26,7 +26,7 @@ export function Tab4WarRoom({ onJumpTab }: Tab4WarRoomProps) {
     <div className="flex flex-col gap-6">
       <div className="no-print">
         <SectionHeader
-          kicker="Tab 4: Phòng tác chiến sáng thứ Năm (6 ngày trước CES 2027)"
+          kicker="Tab 5: Phòng tác chiến sáng thứ Năm (6 ngày trước CES 2027)"
           title="Mở link là trình bày sống, hóa giải 6 nhóm phản biện và chốt Pilot 30 ngày ngay tại bàn họp"
           description="Kịch bản 60 phút có câu mở lời chuẩn kỹ sư, 6 thẻ đối đáp gắn nút nhảy thẳng sang bằng chứng sống, bộ chọn cấu hình Motion 2 (lấp lỗ hổng chưa có bộ chọn gói trên vinmotion.net) và bản in 1 trang."
         />

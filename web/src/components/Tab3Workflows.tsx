@@ -92,7 +92,7 @@ export function Tab3Workflows() {
   return (
     <div className="flex flex-col gap-6">
       <SectionHeader
-        kicker="Tab 3: Kho Workflow pam.workflow v1 & Starter Pack nhập thẳng vào Dream"
+        kicker="Tab 4: Kho Workflow pam.workflow v1 & Starter Pack nhập thẳng vào Dream"
         title="3 luồng tự động hóa tương thích 100% schema trực tiếp và 5 tệp khởi động nhanh cho workspace VinMotion"
         description="Bấm vào bất kỳ nút nào trên sơ đồ để soi cấu hình gốc, mô hình xử lý, dự toán credit và JSON thực tế. Cả 2 luồng trọng điểm (12 bước và 10 bước) đã được nạp sống 0 lỗi trực tiếp lên canvas dream.vita.day ngày 30/12/2026 (ảnh chụp đối chứng ngay bên dưới)."
       />

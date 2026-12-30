@@ -8,7 +8,7 @@ export function Tab1Gallery() {
   return (
     <div className="flex flex-col gap-6">
       <SectionHeader
-        kicker="Tab 1: Triển lãm 5 ngành thương mại & Bằng chứng thị giác"
+        kicker="Tab 2: Triển lãm 5 ngành thương mại & Bằng chứng thị giác"
         title="Bằng chứng thật cho buổi sáng thứ Năm: 5 ngành B2B và sức ép 6 ngày trước CES 2027"
         description="Mọi hình ảnh dưới đây đều đối chiếu thẳng với thông số đã khóa cứng của Motion 2 và MiniMotion, kèm hóa đơn credit 2 lớp minh bạch (Media gốc + 10% điều phối tối ưu) và nút tải ảnh trực tiếp."
       />

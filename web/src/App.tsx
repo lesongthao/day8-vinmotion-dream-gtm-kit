@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   Briefcase,
+  Compass,
   ExternalLink,
   FlaskConical,
   GitBranch,
@@ -10,6 +11,7 @@ import {
 import { DAY8_HERO_KPIS } from "./data/galleryData";
 import type { TargetTabId } from "./data/warRoomData";
 import { NeoBadge } from "./components/NeoPrimitives";
+import { Tab0Overview } from "./components/Tab0Overview";
 import { Tab1Gallery } from "./components/Tab1Gallery";
 import { Tab2LiveLab } from "./components/Tab2LiveLab";
 import { Tab3Workflows } from "./components/Tab3Workflows";
@@ -19,11 +21,12 @@ import { Tab5Commercial } from "./components/Tab5Commercial";
 const DAY7_REPORT_URL = "https://lesongthao.github.io/day7-vinmotion-dream-discovery/";
 
 const TABS: { id: TargetTabId; label: string; shortLabel: string; icon: typeof Images }[] = [
-  { id: "gallery", label: "1. Triển lãm 5 ngành & Trước/Sau", shortLabel: "1. Triển lãm", icon: Images },
-  { id: "lab", label: "2. Phòng lab Tiền kiểm & Video 16s", shortLabel: "2. Lab sống", icon: FlaskConical },
-  { id: "workflows", label: "3. Kho Workflow & Starter Pack", shortLabel: "3. Workflow", icon: GitBranch },
-  { id: "warroom", label: "4. Phòng tác chiến sáng thứ Năm", shortLabel: "4. Tác chiến", icon: Briefcase },
-  { id: "commercial", label: "5. Thương mại hóa 12T & ROI 2 lớp", shortLabel: "5. ROI & 12T", icon: TrendingUp },
+  { id: "overview", label: "1. Hồ sơ & Cơ hội", shortLabel: "1. Hồ sơ", icon: Compass },
+  { id: "gallery", label: "2. Triển lãm & Trước/Sau", shortLabel: "2. Triển lãm", icon: Images },
+  { id: "lab", label: "3. Lab 0cr & Video 16s", shortLabel: "3. Lab sống", icon: FlaskConical },
+  { id: "workflows", label: "4. Workflow & Chứng cứ", shortLabel: "4. Workflow", icon: GitBranch },
+  { id: "warroom", label: "5. Tác chiến thứ Năm", shortLabel: "5. Tác chiến", icon: Briefcase },
+  { id: "commercial", label: "6. Thương mại hóa & ROI", shortLabel: "6. ROI & 12T", icon: TrendingUp },
 ];
 
 const KPI_BG: Record<"main" | "green" | "yellow" | "white", string> = {
@@ -34,7 +37,7 @@ const KPI_BG: Record<"main" | "green" | "yellow" | "white", string> = {
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TargetTabId>("gallery");
+  const [activeTab, setActiveTab] = useState<TargetTabId>("overview");
 
   function handleJumpTab(tab: TargetTabId): void {
     setActiveTab(tab);
@@ -57,7 +60,7 @@ export default function App() {
               rel="noreferrer"
               className="neo-btn bg-[#eef5ff] px-3.5 py-1.5 text-xs text-black"
             >
-              Mở báo cáo khảo sát Day 7
+              Mở báo cáo khảo sát sâu Day 7
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -67,8 +70,9 @@ export default function App() {
               Phòng Tác Chiến GTM & Bộ Demo Thực Chiến Vita Dream cho VinMotion
             </h1>
             <p className="max-w-4xl text-sm leading-relaxed text-black/80 sm:text-base">
-              Trọn bộ công cụ mở lên là trình bày sống sáng thứ Năm, chạy kiểm thử 0 credit trực tiếp cùng Kỹ sư R&D,
-              nhập thẳng 3 Workflow chuẩn pam.workflow v1 vào Vita Dream và chốt ngay Pilot 30 ngày hướng tới CES 2027.
+              Trọn bộ 4/4 tiêu chí ngay trên 1 đường dẫn: hồ sơ khách hàng và bằng chứng khảo sát ngày 30/12,
+              5 ngành thương mại kèm thanh kéo Trước/Sau, kiểm thử 0 credit trực tiếp, 3 Workflow nạp sống lên
+              dream.vita.day và kịch bản chốt Pilot 30 ngày hướng tới CES 2027.
             </p>
           </div>
 
@@ -82,7 +86,11 @@ export default function App() {
             ))}
           </div>
 
-          <nav aria-label="Điều hướng 5 phân khu Day 8" className="mt-5 flex flex-wrap gap-2">
+          <nav
+            role="tablist"
+            aria-label="Điều hướng 6 phân khu Day 8"
+            className="mt-5 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-x-visible lg:pb-0"
+          >
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -90,14 +98,16 @@ export default function App() {
                 <button
                   key={tab.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`neo-btn shrink-0 whitespace-nowrap px-3.5 py-2 text-xs sm:text-sm ${
+                  className={`neo-btn shrink-0 whitespace-nowrap px-3 py-2 text-xs xl:text-sm ${
                     isActive ? "bg-[#facc00] text-black" : "bg-white text-black"
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
-                  <span className="hidden md:inline">{tab.label}</span>
-                  <span className="md:hidden">{tab.shortLabel}</span>
+                  <span className="hidden xl:inline">{tab.label}</span>
+                  <span className="xl:hidden">{tab.shortLabel}</span>
                 </button>
               );
             })}
@@ -106,6 +116,7 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+        {activeTab === "overview" && <Tab0Overview onJumpTab={handleJumpTab} />}
         {activeTab === "gallery" && <Tab1Gallery />}
         {activeTab === "lab" && <Tab2LiveLab />}
         {activeTab === "workflows" && <Tab3Workflows />}
@@ -125,9 +136,9 @@ export default function App() {
               rel="noreferrer"
               className="underline decoration-2 underline-offset-2 hover:text-[#1d63ed]"
             >
-              Xem lại Day 7 Discovery Report
+              Xem hồ sơ khảo sát đầy đủ Day 7 (18 ảnh)
             </a>
-            <span>Hồ sơ độc lập Day 8 (3 Workflows + 3 Live Canvas Proofs + 5 Starter Pack + 7 Visual Demos)</span>
+            <span>Day 8 (6 Tab + 5 Audit Highlights + 3 Workflows + 3 Live Canvas Proofs + 5 Starter Pack + 7 Visual Demos)</span>
           </div>
         </div>
       </footer>

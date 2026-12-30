@@ -28,7 +28,7 @@ export function Tab2LiveLab() {
   return (
     <div className="flex flex-col gap-6">
       <SectionHeader
-        kicker="Tab 2: Phòng thí nghiệm sống (Tiền kiểm 0 credit & Storyboard 16 giây)"
+        kicker="Tab 3: Phòng thí nghiệm sống (Tiền kiểm 0 credit & Storyboard 16 giây)"
         title="Thử nghiệm trực tiếp tại bàn họp sáng thứ Năm: Gõ bất kỳ brief nào để kiểm tra động cơ 0 credit"
         description="Kỹ sư R&D và ban giám khảo có thể chọn 4 kịch bản mẫu hoặc gõ thẳng brief tiếng Việt/Anh tùy ý để kiểm chứng bộ luật khóa thông số vật lý (29 DoF, 5/15 kg, 130 cm, Dragonwing IQ9/IQ10, sạch [...], trần Zod 12.000 ký tự)."
       />

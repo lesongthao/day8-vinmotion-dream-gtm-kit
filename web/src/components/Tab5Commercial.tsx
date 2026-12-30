@@ -28,7 +28,7 @@ export function Tab5Commercial() {
   return (
     <div className="flex flex-col gap-6">
       <SectionHeader
-        kicker="Tab 5: Động cơ thương mại hóa 12 tháng, Bộ kéo ROI 2 lớp & Đề xuất cho Vita Dream"
+        kicker="Tab 6: Động cơ thương mại hóa 12 tháng, Bộ kéo ROI 2 lớp & Đề xuất cho Vita Dream"
         title="Tính toán trung thực 2 lớp (Media + Điều phối), lộ trình 115.000 cr/tháng và 6 nâng cấp P0/P1/P2 cho sản phẩm Dream"
         description="Toàn bộ giả định chi phí đều công khai để khối Tài chính VinMotion tự kéo kiểm tra. Lộ trình mở rộng 4 sóng kết nối trực tiếp cầu nối VinFast x VinMotion (Day 5) và cơ chế Remix Playbook toàn Vingroup (Day 6)."
       />
