@@ -2,7 +2,7 @@
 
 Kiểm tra:
 1. Hợp đồng schema `pam.workflow` v1 trực tiếp của 3 tệp workflow JSON.
-2. Toàn vẹn 7 tài sản thị giác, 5 tệp Starter Pack và tham chiếu `brand/assets.json#<key>`.
+2. Toàn vẹn 7 tài sản thị giác, 5 tệp Starter Pack, 3 ảnh bằng chứng nạp sống live_proof và tham chiếu `brand/assets.json#<key>`.
 3. Ràng buộc độ dài tệp logic `<= 400` dòng trên `web/src/`.
 """
 
@@ -37,6 +37,14 @@ EXPECTED_STARTER_PACK: tuple[str, ...] = (
     "vinmotion_brand_guidelines.md",
     "vinmotion_assets_manifest.json",
 )
+
+EXPECTED_LIVE_PROOFS: tuple[str, ...] = (
+    "dream_canvas_vertical_12steps.png",
+    "dream_canvas_ces2027_10steps.png",
+    "dream_workflows_list_live.png",
+)
+
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 ASSET_REF_RE = re.compile(r"brand/assets\.json#([a-zA-Z0-9_-]+)")
 SPOKEN_PREFIX_RE = re.compile(r"^(?:English|Tieng Viet|Tiếng Việt|Japanese|German)\s*\([A-Z]{2}\)\s*:")
@@ -210,6 +218,25 @@ def validate_assets_and_manifest(public_dir: Path) -> tuple[list[str], set[str]]
     return errors, manifest_keys
 
 
+def validate_live_proofs(public_dir: Path) -> list[str]:
+    """Kiểm tra 3 ảnh chụp bằng chứng nạp sống trên canvas `dream.vita.day` tồn tại và đúng định dạng PNG."""
+    errors: list[str] = []
+    proof_dir = public_dir / "live_proof"
+    for fname in EXPECTED_LIVE_PROOFS:
+        fpath = proof_dir / fname
+        if not fpath.is_file() or fpath.stat().st_size == 0:
+            errors.append(f"Thiếu hoặc rỗng ảnh bằng chứng nạp sống: live_proof/{fname}")
+            continue
+        try:
+            header = fpath.read_bytes()[:8]
+        except OSError as exc:
+            errors.append(f"Không đọc được ảnh bằng chứng live_proof/{fname}: {exc}")
+            continue
+        if header != PNG_MAGIC:
+            errors.append(f"Ảnh bằng chứng live_proof/{fname} không đúng chữ ký nhị phân PNG")
+    return errors
+
+
 def validate_line_budgets(src_dir: Path) -> list[str]:
     """Kiểm tra giới hạn <= 400 dòng cho các tệp logic trong `web/src/`."""
     errors: list[str] = []
@@ -228,6 +255,7 @@ def main() -> int:
     wf_dir = public_dir / "workflows"
 
     all_errors, manifest_keys = validate_assets_and_manifest(public_dir)
+    all_errors.extend(validate_live_proofs(public_dir))
     for wf_name, expected_nodes in EXPECTED_WORKFLOWS.items():
         all_errors.extend(validate_single_workflow(wf_dir / wf_name, expected_nodes, manifest_keys))
     all_errors.extend(validate_line_budgets(root / "web" / "src"))
@@ -240,7 +268,7 @@ def main() -> int:
 
     print("KIỂM ĐỊNH DAY 8 ĐẠT 100%:")
     print(f"  - 3 tệp pam.workflow v1 hợp lệ tuyệt đối ({sum(EXPECTED_WORKFLOWS.values())} nodes tổng cộng)")
-    print(f"  - {len(EXPECTED_DEMOS)} ảnh demo, {len(EXPECTED_STARTER_PACK)} tệp Starter Pack và {len(manifest_keys)} khóa manifest khớp 100%")
+    print(f"  - {len(EXPECTED_DEMOS)} ảnh demo, {len(EXPECTED_STARTER_PACK)} tệp Starter Pack, {len(EXPECTED_LIVE_PROOFS)} ảnh live_proof và {len(manifest_keys)} khóa manifest khớp 100%")
     print("  - 100% tệp logic trong web/src/ đều <= 400 dòng")
     return 0
 

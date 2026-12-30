@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Check, Copy, Download, Eye, FileCode2, GitBranch, X } from "lucide-react";
 import { STARTER_PACK_ITEMS, WORKFLOW_CATALOG } from "../data/workflowData";
 import { assetUrl, downloadTextFile } from "../lib/format";
+import { LiveProofSection } from "./LiveProofSection";
 import { NeoBadge, SectionHeader } from "./NeoPrimitives";
 import { WorkflowDagSvg, type PamWorkflowDoc } from "./WorkflowDagSvg";
 
@@ -93,7 +94,7 @@ export function Tab3Workflows() {
       <SectionHeader
         kicker="Tab 3: Kho Workflow pam.workflow v1 & Starter Pack nhập thẳng vào Dream"
         title="3 luồng tự động hóa tương thích 100% schema trực tiếp và 5 tệp khởi động nhanh cho workspace VinMotion"
-        description="Bấm vào bất kỳ nút nào trên sơ đồ để soi cấu hình gốc, mô hình xử lý, dự toán credit và JSON thực tế. Toàn bộ 3 tệp đều đã khóa port then/else, op=equals PASS và vòng lặp foreach dùng parentId."
+        description="Bấm vào bất kỳ nút nào trên sơ đồ để soi cấu hình gốc, mô hình xử lý, dự toán credit và JSON thực tế. Cả 2 luồng trọng điểm (12 bước và 10 bước) đã được nạp sống 0 lỗi trực tiếp lên canvas dream.vita.day ngày 30/12/2026 (ảnh chụp đối chứng ngay bên dưới)."
       />
 
       <section className="neo-card p-5 sm:p-6">
@@ -206,6 +207,8 @@ export function Tab3Workflows() {
           </div>
         </div>
       </section>
+
+      <LiveProofSection />
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">

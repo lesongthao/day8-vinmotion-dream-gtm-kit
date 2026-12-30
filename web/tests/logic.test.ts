@@ -4,6 +4,9 @@ import { evaluatePhysicalSpecGuardrail } from "../src/lib/guardrailEngine.ts";
 import { GUARDRAIL_PRESETS } from "../src/data/labData.ts";
 import { runHonestTwoLayerRoi } from "../src/lib/roiEngine.ts";
 import { recommendMotion2Tier } from "../src/data/warRoomData.ts";
+import { EXPECTED_SETUP_NOTES, LIVE_PROOF_ITEMS } from "../src/data/workflowData.ts";
+import fs from "node:fs";
+import path from "node:path";
 
 test("Applying repairedBrief on all 4 presets passes guardrail 100%", () => {
   for (const preset of GUARDRAIL_PRESETS) {
@@ -128,4 +131,19 @@ test("Motion 2 tier recommender covers Basic, Advanced, Ultra cleanly", () => {
   assert.equal(recommendMotion2Tier("teleop", "standard", "local"), "M2Ultra");
   assert.equal(recommendMotion2Tier("hospitality", "full_research", "local"), "M2Ultra");
   assert.equal(recommendMotion2Tier("hospitality", "standard", "cross_border"), "M2Ultra");
+});
+
+test("Live proof dataset maps 1:1 to real PNG screenshots and 2 expected setup steps", () => {
+  assert.equal(LIVE_PROOF_ITEMS.length, 3);
+  const publicDir = path.resolve(import.meta.dirname, "..", "public");
+  const stepLabels = new Set(LIVE_PROOF_ITEMS.map((item) => item.stepCountLabel));
+  assert.ok(stepLabels.has("12 bước"));
+  assert.ok(stepLabels.has("10 bước"));
+  for (const item of LIVE_PROOF_ITEMS) {
+    assert.ok(item.imagePath.startsWith("live_proof/"));
+    const absPath = path.join(publicDir, item.imagePath);
+    assert.ok(fs.existsSync(absPath), `Missing live proof PNG: ${absPath}`);
+    assert.ok(fs.statSync(absPath).size > 10000, `Suspiciously small PNG: ${absPath}`);
+  }
+  assert.equal(EXPECTED_SETUP_NOTES.length, 2);
 });

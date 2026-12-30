@@ -21,6 +21,19 @@ export interface StarterPackItem {
   formatLabel: string;
 }
 
+export interface LiveProofItem {
+  id: string;
+  badge: string;
+  stepCountLabel: string;
+  title: string;
+  workflowId: string;
+  statusLabel: string;
+  imagePath: string;
+  imageAlt: string;
+  summary: string;
+  highlights: string[];
+}
+
 export const WORKFLOW_CATALOG: WorkflowCatalogItem[] = [
   {
     id: "vertical-pitch",
@@ -121,5 +134,74 @@ export const STARTER_PACK_ITEMS: StarterPackItem[] = [
     solvesGap: "Khắc phục lỗi Sandbox khởi tạo rỗng {} và lỗi 13/15 UUID logo không khớp",
     summary: "Tệp JSON định danh sẵn toàn bộ ảnh khóa hình dáng Motion 2, MiniMotion, CES 2027 cùng bảng mã màu vật liệu để nạp ngay vào workspace.",
     formatLabel: "JSON",
+  },
+];
+
+export const LIVE_PROOF_ITEMS: LiveProofItem[] = [
+  {
+    id: "live-vertical-12",
+    badge: "Canvas sống #01",
+    stepCountLabel: "12 bước",
+    title: "VinMotion Motion 2: Bộ chào hàng 4 ngành B2B",
+    workflowId: "7373b750-98e6-4940-a6aa-97ba55e66c03",
+    statusLabel: "Đã lưu mọi thay đổi | 0 lỗi schema",
+    imagePath: "live_proof/dream_canvas_vertical_12steps.png",
+    imageAlt: "Ảnh chụp thực tế canvas dream.vita.day hiển thị 12 bước của workflow VinMotion Motion 2 bộ chào hàng 4 ngành B2B",
+    summary:
+      "Nạp trực tiếp tệp vinmotion_vertical_pitch_workflow.json qua nút + Tạo mới -> Nhập JSON. Toàn bộ 12 bước, cổng rẽ nhánh Quyết định, nhánh Sửa tự động và vòng lặp 3 bước con hiển thị đầy đủ với 0 cạnh hỏng.",
+    highlights: [
+      "Đủ 12 bước và toàn bộ cạnh nối nét đứt chuẩn xác",
+      "Vòng lặp 4 ngành gom đúng 3 bước con (Ảnh, Video, Giọng nói)",
+      "Trạng thái trên thanh tiêu đề: Đã lưu mọi thay đổi",
+    ],
+  },
+  {
+    id: "live-ces2027-10",
+    badge: "Canvas sống #02",
+    stepCountLabel: "10 bước",
+    title: "VinMotion CES 2027 Booth #4901 x Qualcomm",
+    workflowId: "6ad64f2c-bc94-4ce9-9f28-0e8fad827055",
+    statusLabel: "Đã lưu mọi thay đổi | 0 lỗi schema",
+    imagePath: "live_proof/dream_canvas_ces2027_10steps.png",
+    imageAlt: "Ảnh chụp thực tế canvas dream.vita.day hiển thị 10 bước của workflow VinMotion CES 2027 Booth 4901 hợp tác Qualcomm",
+    summary:
+      "Nạp trực tiếp tệp vinmotion_ces2027_rapid_workflow.json trên tài khoản đã đăng nhập. Cổng kiểm toán đồng thương hiệu Qualcomm, nhánh Hiệu chỉnh tên chip, cặp LED 16:9 + Social 9:16 và vòng lặp 4 ngôn ngữ đều khớp tuyệt đối.",
+    highlights: [
+      "Đủ 10 bước, cổng Quyết định tách rõ 2 nhánh Có / Không",
+      "Song song 3 đầu ra LED 16:9, Social 9:16 và Eleven v4 4 ngôn ngữ",
+      "Đóng gói xuất Zernio nối mạch sạch về cuối đồ thị",
+    ],
+  },
+  {
+    id: "live-workflows-list",
+    badge: "Kho Workflow #03",
+    stepCountLabel: "Workflow 7",
+    title: "Danh sách Workflow trên workspace Vinsmart Future",
+    workflowId: "dream.vita.day / Vinsmart Future",
+    statusLabel: "2/2 Workflow VinMotion live | 0 credit tiêu thụ",
+    imagePath: "live_proof/dream_workflows_list_live.png",
+    imageAlt: "Ảnh chụp danh sách Workflow trên dream.vita.day hiển thị đồng thời cả 2 workflow VinMotion 10 bước và 12 bước",
+    summary:
+      "Xác nhận cả 2 bản nhập JSON đều được lưu bền vững trong kho workspace Vinsmart Future (mục Workflow 7) cùng ngày 30/12/2026 mà không tiêu tốn 1 credit chạy thử nào.",
+    highlights: [
+      "Hiển thị song song bản nháp 10 bước (CES 2027) và 12 bước (4 ngành B2B)",
+      "Mỗi thẻ hiển thị đúng chuỗi biểu tượng nút Hỏi, Media, Văn bản, Rẽ nhánh",
+      "Kiểm chứng nạp sống 0 credit trước khi bàn giao đội Marketing & R&D",
+    ],
+  },
+];
+
+export const EXPECTED_SETUP_NOTES: { step: string; title: string; detail: string }[] = [
+  {
+    step: "Bước 1",
+    title: "Nút Tệp media (Anchor ảnh khóa hình dáng)",
+    detail:
+      "Tệp JSON xuất nhập chỉ giữ khung khóa 3 tệp tham chiếu (chế độ Giữ nguyên) để tránh nhúng nhị phân nặng. Người vận hành tải 3 ảnh Motion 2 / CES 2027 từ Starter Pack lên nút này trước lần chạy đầu.",
+  },
+  {
+    step: "Bước 2",
+    title: "Nút Giọng nói (Eleven v4 trong vòng lặp)",
+    detail:
+      "Vita Dream yêu cầu người dùng tự chọn bộ giọng đọc cụ thể thuộc tài khoản đang đăng nhập thay vì khóa cứng mã giọng của workspace khác. Chọn xong giọng đọc là cảnh báo cam biến mất ngay.",
   },
 ];
