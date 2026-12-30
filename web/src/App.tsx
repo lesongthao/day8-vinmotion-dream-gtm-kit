@@ -22,11 +22,11 @@ const DAY7_REPORT_URL = "https://lesongthao.github.io/day7-vinmotion-dream-disco
 
 const TABS: { id: TargetTabId; label: string; shortLabel: string; icon: typeof Images }[] = [
   { id: "overview", label: "1. Hồ sơ & Cơ hội", shortLabel: "1. Hồ sơ", icon: Compass },
-  { id: "gallery", label: "2. Triển lãm & Trước/Sau", shortLabel: "2. Triển lãm", icon: Images },
-  { id: "lab", label: "3. Lab 0cr & Video 16s", shortLabel: "3. Lab sống", icon: FlaskConical },
-  { id: "workflows", label: "4. Workflow & Chứng cứ", shortLabel: "4. Workflow", icon: GitBranch },
-  { id: "warroom", label: "5. Tác chiến thứ Năm", shortLabel: "5. Tác chiến", icon: Briefcase },
-  { id: "commercial", label: "6. Thương mại hóa & ROI", shortLabel: "6. ROI & 12T", icon: TrendingUp },
+  { id: "gallery", label: "2. Triển lãm 5 ngành", shortLabel: "2. Triển lãm", icon: Images },
+  { id: "lab", label: "3. Lab 0cr & 16s", shortLabel: "3. Lab sống", icon: FlaskConical },
+  { id: "workflows", label: "4. Workflow sống", shortLabel: "4. Workflow", icon: GitBranch },
+  { id: "warroom", label: "5. Tác chiến T5", shortLabel: "5. Tác chiến", icon: Briefcase },
+  { id: "commercial", label: "6. ROI & 12 tháng", shortLabel: "6. ROI & 12T", icon: TrendingUp },
 ];
 
 const KPI_BG: Record<"main" | "green" | "yellow" | "white", string> = {
@@ -89,7 +89,7 @@ export default function App() {
           <nav
             role="tablist"
             aria-label="Điều hướng 6 phân khu Day 8"
-            className="mt-5 flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-x-visible lg:pb-0"
+            className="mt-5 flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-6 lg:overflow-x-visible lg:pb-0"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -101,7 +101,7 @@ export default function App() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`neo-btn shrink-0 whitespace-nowrap px-3 py-2 text-xs xl:text-sm ${
+                  className={`neo-btn shrink-0 whitespace-nowrap px-3 py-2 text-xs lg:px-2.5 xl:text-sm ${
                     isActive ? "bg-[#facc00] text-black" : "bg-white text-black"
                   }`}
                 >
