@@ -1,0 +1,226 @@
+{
+  "kind": "pam.workflow",
+  "version": 1,
+  "exportedAt": "2026-12-30T10:15:00.000Z",
+  "workflow": {
+    "name": "Day 8 - VinMotion Bộ Tác Chiến GTM và Cổng Vật Lý (9 bước)",
+    "description": "Quy trình sản xuất bộ pitch B2B VinMotion có cổng tiền kiểm vật lý 0 credit, tách nhánh sửa lỗi và hậu kiểm guidelines trước khi đóng gói.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "ask-d8-pitch",
+          "type": "ask",
+          "label": "1. Nhập đề bài ngành B2B VinMotion",
+          "config": {
+            "fields": [
+              {
+                "key": "vertical",
+                "question": "Ngành ứng dụng (Sản xuất, Khách sạn, Giáo dục, Kho vận, Bán lẻ)",
+                "required": true
+              },
+              {
+                "key": "script_draft",
+                "question": "Bản nháp thông điệp và thông số robot cần kiểm tra",
+                "required": true
+              }
+            ]
+          },
+          "position": {
+            "x": 40,
+            "y": 220
+          }
+        },
+        {
+          "id": "text-d8-physics-gate",
+          "type": "text",
+          "label": "2. Tiền kiểm vật lý và nhãn AI 0 credit",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-d8-pitch",
+                "role": "Reference",
+                "caption": "Đề bài ngành B2B"
+              }
+            ],
+            "prompt": "Kiểm tra @[1. Nhập đề bài ngành B2B VinMotion](step:ask-d8-pitch): Motion 2 đúng 29 DoF, tải định mức 5 kg, đỉnh 15 kg, chip Qualcomm Dragonwing IQ9/IQ10, thay pin nóng dưới 60 giây; MiniMotion cao 130 cm; không dùng Snapdragon, không có thẻ chỉ dẫn ngoặc vuông, có nhãn minh họa ý tưởng AI. Đạt hết thì trả về DUY NHẤT 4 ký tự PASS; có lỗi trả về FAIL kèm lý do."
+          },
+          "position": {
+            "x": 360,
+            "y": 220
+          }
+        },
+        {
+          "id": "if-d8-physics-pass",
+          "type": "if",
+          "label": "3. Đạt cổng vật lý trước khi render",
+          "config": {
+            "op": "equals",
+            "ref": "@step:text-d8-physics-gate",
+            "value": "PASS"
+          },
+          "position": {
+            "x": 680,
+            "y": 220
+          }
+        },
+        {
+          "id": "agent-d8-fix-brief",
+          "type": "agent",
+          "label": "4B. Gợi ý sửa thông số và lưu vết R&D",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-d8-pitch",
+                "role": "Reference",
+                "caption": "Đề bài gốc"
+              },
+              {
+                "ref": "step:text-d8-physics-gate",
+                "role": "Reference",
+                "caption": "Danh sách lỗi vật lý"
+              }
+            ],
+            "prompt": "Từ @[1. Nhập đề bài ngành B2B VinMotion](step:ask-d8-pitch) và @[2. Tiền kiểm vật lý và nhãn AI 0 credit](step:text-d8-physics-gate), viết lại bản brief đạt chuẩn R&D dưới 80 từ và gắn nhãn AI Concept Visualization. Không render media."
+          },
+          "position": {
+            "x": 680,
+            "y": 460
+          }
+        },
+        {
+          "id": "text-d8-pitch-copy",
+          "type": "text",
+          "label": "4A. Soạn kịch bản pitch song ngữ",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-d8-pitch",
+                "role": "Reference",
+                "caption": "Đề bài đã đạt chuẩn"
+              }
+            ],
+            "prompt": "Soạn bản pitch ngắn (tiêu đề, 3 lợi ích, lời thoại 16 giây sạch thẻ chỉ dẫn) từ @[1. Nhập đề bài ngành B2B VinMotion](step:ask-d8-pitch)."
+          },
+          "position": {
+            "x": 1000,
+            "y": 140
+          }
+        },
+        {
+          "id": "image-d8-keyvisual",
+          "type": "image",
+          "label": "5A. Sinh ảnh phối cảnh thương mại 9:16",
+          "config": {
+            "count": 1,
+            "aspectRatio": "9:16",
+            "prompt": "Ảnh dọc 9:16 minh họa robot humanoid theo @[4A. Soạn kịch bản pitch song ngữ](step:text-d8-pitch-copy), bối cảnh thương mại hiện đại, ánh sáng tự nhiên, chừa vùng an toàn đáy 26% và cạnh phải 18%."
+          },
+          "position": {
+            "x": 1340,
+            "y": 40
+          }
+        },
+        {
+          "id": "speech-d8-vo-vi",
+          "type": "speech",
+          "label": "5B. Giọng đọc thuyết minh tiếng Việt",
+          "config": {
+            "prompt": "Đọc rõ ràng, nhịp độ điềm đạm lời thoại sạch từ @[4A. Soạn kịch bản pitch song ngữ](step:text-d8-pitch-copy).",
+            "instructions": "Giọng thuyết minh doanh nghiệp, không đọc chú thích ngoài lời thoại."
+          },
+          "position": {
+            "x": 1340,
+            "y": 240
+          }
+        },
+        {
+          "id": "agent-d8-final-audit",
+          "type": "agent",
+          "label": "6. Hậu kiểm guidelines trước khi trình",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:text-d8-pitch-copy",
+                "role": "Reference",
+                "caption": "Nội dung pitch song ngữ"
+              }
+            ],
+            "prompt": "Đọc /resources/brand/guidelines.md và hậu kiểm @[4A. Soạn kịch bản pitch song ngữ](step:text-d8-pitch-copy). Cảnh báo rõ nếu workspace đang lệch khỏi VinMotion và chốt danh mục 4 cổng Pilot."
+          },
+          "position": {
+            "x": 1680,
+            "y": 140
+          }
+        },
+        {
+          "id": "text-d8-leave-behind",
+          "type": "text",
+          "label": "7. Đóng gói tóm tắt 1 trang in PDF",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:text-d8-pitch-copy",
+                "role": "Reference",
+                "caption": "Nội dung pitch"
+              },
+              {
+                "ref": "step:agent-d8-final-audit",
+                "role": "Reference",
+                "caption": "Kết quả hậu kiểm"
+              }
+            ],
+            "prompt": "Đóng gói @[4A. Soạn kịch bản pitch song ngữ](step:text-d8-pitch-copy) và @[6. Hậu kiểm guidelines trước khi trình](step:agent-d8-final-audit) thành bản tóm tắt 1 trang."
+          },
+          "position": {
+            "x": 2000,
+            "y": 140
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "d8e-01",
+          "source": "ask-d8-pitch",
+          "target": "text-d8-physics-gate"
+        },
+        {
+          "id": "d8e-02",
+          "source": "text-d8-physics-gate",
+          "target": "if-d8-physics-pass"
+        },
+        {
+          "id": "d8e-03",
+          "source": "if-d8-physics-pass",
+          "target": "text-d8-pitch-copy",
+          "port": "then"
+        },
+        {
+          "id": "d8e-04",
+          "source": "if-d8-physics-pass",
+          "target": "agent-d8-fix-brief",
+          "port": "else"
+        },
+        {
+          "id": "d8e-05",
+          "source": "text-d8-pitch-copy",
+          "target": "image-d8-keyvisual"
+        },
+        {
+          "id": "d8e-06",
+          "source": "text-d8-pitch-copy",
+          "target": "speech-d8-vo-vi"
+        },
+        {
+          "id": "d8e-07",
+          "source": "text-d8-pitch-copy",
+          "target": "agent-d8-final-audit"
+        },
+        {
+          "id": "d8e-08",
+          "source": "agent-d8-final-audit",
+          "target": "text-d8-leave-behind"
+        }
+      ]
+    }
+  }
+}

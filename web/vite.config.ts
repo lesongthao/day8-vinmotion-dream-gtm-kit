@@ -1,8 +1,20 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import path from "node:path";
 import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
+// Cấu hình base tương đối "./" tương thích mọi subpath GitHub Pages
 export default defineConfig({
-  base: "/day8-vinmotion-dream-gtm-kit/",
+  base: "./",
   plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  server: {
+    fs: {
+      allow: [".."],
+    },
+  },
 });

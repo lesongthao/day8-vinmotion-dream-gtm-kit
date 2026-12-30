@@ -1,0 +1,9 @@
+{
+  "schema": "vita-qa-report/v2",
+  "credits_spent": 0,
+  "char_count": 188,
+  "verdict": "PASS",
+  "block_count": 0,
+  "warn_count": 0,
+  "findings": []
+}

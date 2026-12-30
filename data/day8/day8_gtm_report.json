@@ -1,0 +1,379 @@
+{
+  "schema": "day8-vinmotion-gtm-report/v1",
+  "day": 8,
+  "ui_style_code": "kit-06-hyperui-slate-indigo",
+  "upstream_source_mode": "LIVE_DAY1_TO_DAY7_CONTRACTS",
+  "upstream": {
+    "day7": {
+      "customer_id": "D1-VINMOTION",
+      "customer_name": "VinMotion (Product Marketing)",
+      "entry_monthly_credits": 24000,
+      "scale_12m_monthly_credits": 112000,
+      "top3_count": 3,
+      "hardware_lock": {
+        "motion2_dof": 29,
+        "motion2_weight_kg": 63,
+        "motion2_payload_rated_kg": 5,
+        "motion2_payload_peak_kg": 15,
+        "motion2_knee_torque_nm": 330,
+        "motion2_battery_swap_sec": 60,
+        "motion2_chip": "Qualcomm Dragonwing IQ9/IQ10",
+        "minimotion_height_cm": 130
+      }
+    },
+    "unit_credits": {
+      "text_gate": 1.0,
+      "tts_eleven_v4": 11.0,
+      "agent_repair": 17.0,
+      "text_baseline": 30.0,
+      "agent_audit": 88.0,
+      "image_seedream_55": 300.0,
+      "video_veo_lite_4s": 1000.0
+    },
+    "upstream_metrics": {
+      "day1_smoke_credits": 314,
+      "day2_probe_credits": 167.0,
+      "day2_confirmed_hypotheses": 10,
+      "day3_judge_v2_kappa": 1.0,
+      "day3_eval_saving_pct": 77.46,
+      "day4_repair_saving_pct": 95.82,
+      "day5_pilot_monthly_credits": 11085.2,
+      "day6_ltv_cac_ratio": 57.46,
+      "day6_k_effective": 0.824
+    }
+  },
+  "kpis": {
+    "vertical_count": 5,
+    "guardrail_rule_count": 8,
+    "objection_count": 6,
+    "workflow_nodes": 9,
+    "workflow_edges": 8,
+    "savings_pct_baseline": 98.71
+  },
+  "verticals": [
+    {
+      "id": "V-MFG",
+      "name": "Sản xuất ô tô và linh kiện",
+      "priority": "Mũi nhọn 1",
+      "robot": "Motion 2",
+      "deliverable": "Bộ pitch 1 trang, 3 ảnh bối cảnh nhà máy, kịch bản thoại 16 giây",
+      "headline": "Hỗ trợ cấp phôi nhẹ dưới 5 kg và kiểm tra ngoại quan cùng dây chuyền.",
+      "layer1_gen_credits": 1311.0,
+      "layer2_qc_credits": 119.0,
+      "total_credits": 1430.0
+    },
+    {
+      "id": "V-HOSP",
+      "name": "Khách sạn và khu nghỉ dưỡng",
+      "priority": "Mũi nhọn 1",
+      "robot": "Motion 2",
+      "deliverable": "Bộ poster 9:16, ảnh sảnh lễ tân và giọng đọc song ngữ Việt/Anh",
+      "headline": "Hướng dẫn khách, giới thiệu tiện ích sảnh với thay pin nóng dưới 60 giây.",
+      "layer1_gen_credits": 1322.0,
+      "layer2_qc_credits": 119.0,
+      "total_credits": 1441.0
+    },
+    {
+      "id": "V-EDU",
+      "name": "Nghiên cứu và giáo dục đại học",
+      "priority": "Mũi nhọn 2",
+      "robot": "MiniMotion",
+      "deliverable": "Tài liệu giới thiệu phòng lab 130 cm và sơ đồ API mẫu",
+      "headline": "Nền tảng humanoid 24 DoF gọn nhẹ cho giảng dạy AI và điều khiển chuyển động.",
+      "layer1_gen_credits": 1311.0,
+      "layer2_qc_credits": 119.0,
+      "total_credits": 1430.0
+    },
+    {
+      "id": "V-LOGI",
+      "name": "Kho vận nội bộ nhẹ",
+      "priority": "Giai đoạn 2",
+      "robot": "Motion 2",
+      "deliverable": "Video storyboard 4 cảnh và thẻ kiểm tra an toàn tải trọng",
+      "headline": "Bốc xếp kiện nhỏ theo chuẩn tải định mức 5 kg, đỉnh 15 kg.",
+      "layer1_gen_credits": 1311.0,
+      "layer2_qc_credits": 119.0,
+      "total_credits": 1430.0
+    },
+    {
+      "id": "V-RETAIL",
+      "name": "Bán lẻ và sự kiện triển lãm",
+      "priority": "Mũi nhọn 2",
+      "robot": "Motion 2",
+      "deliverable": "Màn LED 16:9 gian hàng và kịch bản tương tác trực tiếp",
+      "headline": "Thu hút khách tham quan với nhãn minh họa ý tưởng AI minh bạch.",
+      "layer1_gen_credits": 1322.0,
+      "layer2_qc_credits": 119.0,
+      "total_credits": 1441.0
+    }
+  ],
+  "guardrail_rules": [
+    {
+      "id": "VM-PHY-LOAD",
+      "severity": "BLOCK",
+      "desc": "Chặn tải trọng vượt 15 kg hoặc tuyên bố nâng liên tục quá 5 kg."
+    },
+    {
+      "id": "VM-PHY-DOF",
+      "severity": "BLOCK",
+      "desc": "Khóa đúng 29 DoF cho Motion 2 (MiniMotion là 24 DoF)."
+    },
+    {
+      "id": "VM-PHY-MINI",
+      "severity": "BLOCK",
+      "desc": "Khóa chiều cao MiniMotion đúng 130 cm."
+    },
+    {
+      "id": "VM-PHY-BATT",
+      "severity": "BLOCK",
+      "desc": "Cấm cam kết chạy liên tục quá 3 giờ thiếu cơ chế thay pin nóng dưới 60 giây."
+    },
+    {
+      "id": "VM-PHY-CHIP",
+      "severity": "BLOCK",
+      "desc": "Bắt nhầm Snapdragon thay vì Qualcomm Dragonwing IQ9/IQ10."
+    },
+    {
+      "id": "VM-TTS-BRACKET",
+      "severity": "BLOCK",
+      "desc": "Chặn thẻ chỉ dẫn trong ngoặc vuông trước khi đọc Eleven v4."
+    },
+    {
+      "id": "VM-AI-LABEL",
+      "severity": "WARN",
+      "desc": "Yêu cầu gắn nhãn AI Concept Visualization hoặc Minh họa ý tưởng AI."
+    },
+    {
+      "id": "VM-ZOD-LEN",
+      "severity": "BLOCK",
+      "desc": "Chặn văn bản vượt giới hạn 12.000 ký tự của biểu mẫu."
+    }
+  ],
+  "sample_briefs": [
+    {
+      "id": "clean-factory",
+      "label": "Mẫu đạt chuẩn (Nhà máy)",
+      "text": "Motion 2 (29 DoF, tải định mức 5 kg, tải đỉnh 15 kg, chip Qualcomm Dragonwing IQ9/IQ10) hỗ trợ kiểm tra kệ linh kiện tại nhà máy với cơ chế thay pin nóng dưới 60 giây. Minh họa ý tưởng AI."
+    },
+    {
+      "id": "bad-physics",
+      "label": "Mẫu lỗi vật lý & chip",
+      "text": "Robot Motion 2 với 32 DoF và chip Snapdragon nâng 25 kg liên tục 8 giờ trong kho hàng mà không cần nghỉ."
+    },
+    {
+      "id": "bad-minimotion-tts",
+      "label": "Mẫu lỗi MiniMotion & TTS",
+      "text": "[giọng hào hứng] MiniMotion cao 155 cm phục vụ phòng thí nghiệm đại học. AI Concept Visualization."
+    },
+    {
+      "id": "missing-ai-label",
+      "label": "Mẫu thiếu nhãn AI",
+      "text": "Motion 2 (29 DoF, tải đỉnh 15 kg, Qualcomm Dragonwing IQ10) chào đón khách tại sảnh khách sạn với pin thay nóng dưới 60 giây."
+    }
+  ],
+  "sample_audits": {
+    "clean-factory": {
+      "schema": "vita-qa-report/v2",
+      "credits_spent": 0,
+      "char_count": 188,
+      "verdict": "PASS",
+      "block_count": 0,
+      "warn_count": 0,
+      "findings": []
+    },
+    "bad-physics": {
+      "schema": "vita-qa-report/v2",
+      "credits_spent": 0,
+      "char_count": 104,
+      "verdict": "BLOCK",
+      "block_count": 4,
+      "warn_count": 1,
+      "findings": [
+        {
+          "rule_id": "VM-PHY-LOAD",
+          "severity": "BLOCK",
+          "matched": "nang 25 kg",
+          "fix": "Sửa về tải định mức 5 kg liên tục hoặc tải đỉnh 15 kg theo bảng sự thật Motion 2."
+        },
+        {
+          "rule_id": "VM-PHY-DOF",
+          "severity": "BLOCK",
+          "matched": "32 dof",
+          "fix": "Motion 2 có đúng 29 DoF (MiniMotion có 24 DoF)."
+        },
+        {
+          "rule_id": "VM-PHY-BATT",
+          "severity": "BLOCK",
+          "matched": "lien tuc 8 gio",
+          "fix": "Nêu rõ cơ chế thay pin nóng dưới 60 giây khi mô tả vận hành dài hơn 3 giờ."
+        },
+        {
+          "rule_id": "VM-PHY-CHIP",
+          "severity": "BLOCK",
+          "matched": "snapdragon",
+          "fix": "Thay 'Snapdragon' bằng 'Qualcomm Dragonwing IQ9/IQ10'."
+        },
+        {
+          "rule_id": "VM-AI-LABEL",
+          "severity": "WARN",
+          "matched": "Thiếu nhãn minh họa AI",
+          "fix": "Bổ sung 'AI Concept Visualization' hoặc 'Minh họa ý tưởng AI' cho cảnh thương mại."
+        }
+      ]
+    },
+    "bad-minimotion-tts": {
+      "schema": "vita-qa-report/v2",
+      "credits_spent": 0,
+      "char_count": 98,
+      "verdict": "BLOCK",
+      "block_count": 2,
+      "warn_count": 0,
+      "findings": [
+        {
+          "rule_id": "VM-PHY-MINI",
+          "severity": "BLOCK",
+          "matched": "minimotion cao 155 cm",
+          "fix": "Sửa chiều cao MiniMotion về đúng 130 cm."
+        },
+        {
+          "rule_id": "VM-TTS-BRACKET",
+          "severity": "BLOCK",
+          "matched": "[giọng hào hứng]",
+          "fix": "Xóa thẻ chỉ dẫn [...] trước khi gửi kịch bản sang Eleven v4."
+        }
+      ]
+    },
+    "missing-ai-label": {
+      "schema": "vita-qa-report/v2",
+      "credits_spent": 0,
+      "char_count": 125,
+      "verdict": "WARN",
+      "block_count": 0,
+      "warn_count": 1,
+      "findings": [
+        {
+          "rule_id": "VM-AI-LABEL",
+          "severity": "WARN",
+          "matched": "Thiếu nhãn minh họa AI",
+          "fix": "Bổ sung 'AI Concept Visualization' hoặc 'Minh họa ý tưởng AI' cho cảnh thương mại."
+        }
+      ]
+    }
+  },
+  "meeting_agenda": [
+    {
+      "slot": "00 - 08 phút",
+      "owner": "Product Marketing",
+      "goal": "Chốt 2 ngành B2B ưu tiên và hạn chót triển lãm gần nhất."
+    },
+    {
+      "slot": "08 - 20 phút",
+      "owner": "Chuyên gia triển khai",
+      "goal": "Chạy trực tiếp Phòng thử tiền kiểm vật lý 0 credit với 1 bản brief lỗi của khách."
+    },
+    {
+      "slot": "20 - 35 phút",
+      "owner": "R&D Robotics",
+      "goal": "Đối chiếu bảng khóa cứng Motion 2 (29 DoF, 15 kg) và MiniMotion (130 cm)."
+    },
+    {
+      "slot": "35 - 48 phút",
+      "owner": "Pháp chế & SHTT",
+      "goal": "Xác nhận nhãn minh họa ý tưởng AI và phương án tách workspace riêng."
+    },
+    {
+      "slot": "48 - 60 phút",
+      "owner": "Lãnh đạo thương mại",
+      "goal": "Chốt phạm vi Pilot 30 ngày, 4 cổng nghiệm thu và hạn mức credit."
+    }
+  ],
+  "objections": [
+    {
+      "role": "R&D Robotics",
+      "objection": "AI sinh ảnh robot hay bị sai số khớp tay và thông số cơ khí.",
+      "response": "Cổng Tầng 0 chạy 0 credit chặn sai DoF/tải trọng/chip trước khi gọi render; ảnh thương mại bắt buộc đính ảnh neo thật (rút kinh nghiệm Day 1)."
+    },
+    {
+      "role": "Pháp chế & SHTT",
+      "objection": "Sợ lẫn bộ nhận diện giữa VinMotion và các công ty khác trong tập đoàn.",
+      "response": "Thực nghiệm Day 2 Probe 4 chứng minh Node Agent tự đọc /resources/brand/guidelines.md và chủ động giữ lại khi phát hiện lệch thương hiệu."
+    },
+    {
+      "role": "Lãnh đạo thương mại",
+      "objection": "Chi phí credit có bị đội khi nhân viên sửa đi sửa lại câu chữ không?",
+      "response": "Chỉ chạy Node Viết (30 cr) ở luồng chính, giữ Agent (88 cr) cho kiểm toán sâu; sửa cục bộ 1 bước ở Day 4 giúp tiết kiệm 95,82% credit."
+    },
+    {
+      "role": "Product Marketing",
+      "objection": "Đội hiện quen làm slide thủ công, chuyển quy trình mất nhiều thời gian.",
+      "response": "Bàn giao sẵn tệp pam.workflow v1 nạp 1 lần vào canvas ở 0 lỗi schema; tuần đầu đội chỉ cần nhập brief vào form hỏi."
+    },
+    {
+      "role": "Đối tác B2B",
+      "objection": "Khách hỏi thêm giọng đọc tiếng Anh hoặc chỉnh sửa nhỏ ngay trước giờ họp.",
+      "response": "Bộ lọc TTS chặn thẻ [...] trước khi gọi Eleven v4 (11 cr cho 7 giây thực đo Day 1), cho phép sinh lại riêng node âm thanh trong dưới 1 phút."
+    },
+    {
+      "role": "Quản trị rủi ro",
+      "objection": "Làm sao đo chất lượng đồng đều giữa nhiều người dùng?",
+      "response": "Áp dụng bộ tiêu chí hiệu chuẩn kiểu Day 3 (Judge V2 đạt Kappa 1,000, p = 0,001) kết hợp hộp duyệt HITL mặc định H04."
+    }
+  ],
+  "pilot_gates": [
+    {
+      "week": "Tuần 1",
+      "gate": "G1: Khóa hồ sơ",
+      "criteria": "Tách workspace VinMotion, nạp 100% ảnh neo thật và duyệt 8 cổng vật lý."
+    },
+    {
+      "week": "Tuần 2",
+      "gate": "G2: 2 ngành đầu",
+      "criteria": "Hoàn tất 2 bộ pitch B2B đầu tiên (Sản xuất, Khách sạn), 0 lỗi DoF/tải trọng/chip."
+    },
+    {
+      "week": "Tuần 3",
+      "gate": "G3: Duyệt chéo",
+      "criteria": "R&D và Pháp chế duyệt trực tiếp qua cổng HITL, thời gian xử lý dưới 48 giờ."
+    },
+    {
+      "week": "Tuần 4",
+      "gate": "G4: Chốt ROI",
+      "criteria": "Đối chiếu tổng credit ví thực đo, tiết kiệm >= 45% so với làm lại toàn bộ."
+    }
+  ],
+  "expansion_waves": [
+    {
+      "wave": "Sóng 1 (Tháng 1 - 2)",
+      "teams": "Product Marketing (6 người)",
+      "kits": 16,
+      "monthly_credits": 24000
+    },
+    {
+      "wave": "Sóng 2 (Tháng 3 - 5)",
+      "teams": "Marketing + R&D + Pháp chế (14 người)",
+      "kits": 32,
+      "monthly_credits": 48000
+    },
+    {
+      "wave": "Sóng 3 (Tháng 6 - 8)",
+      "teams": "Thêm đội triển lãm quốc tế (26 người)",
+      "kits": 52,
+      "monthly_credits": 78000
+    },
+    {
+      "wave": "Sóng 4 (Tháng 9 - 12)",
+      "teams": "Toàn khối B2B & đại học (40+ người)",
+      "kits": 76,
+      "monthly_credits": 112000
+    }
+  ],
+  "roi_baseline": {
+    "effective_cr_per_kit": 1285.4,
+    "monthly_credits": 20565.7,
+    "dream_annual_vnd": 29614608.0,
+    "agency_annual_vnd": 2304000000.0,
+    "savings_annual_vnd": 2274385392.0,
+    "savings_pct": 98.71
+  },
+  "workflow_file": "assets/day8/vinmotion-day8-gtm-workflow.json"
+}
