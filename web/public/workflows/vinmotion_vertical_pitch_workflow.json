@@ -1,0 +1,209 @@
+{
+  "kind": "pam.workflow",
+  "version": 1,
+  "exportedAt": "2026-12-30T03:30:00.000Z",
+  "workflow": {
+    "name": "VinMotion Motion 2 - B2B 4-Vertical Pitch Kit (0-cr Physical-Spec Gate)",
+    "description": "Quy trinh 12 node chuyen bo anh studio khoa cung cua Motion 2 (1.632 mm, 63 kg, 29 DoF, 330 Nm, tai 5 kg / dinh 15 kg, thay pin nong duoi 60 giay) thanh bo chao hang 4 nganh thuong mai (Nha may VinFast, Khach san Vinpearl, Teleoperation VN-US giai IEEE, Tuan tra an ninh 24/7). Tich hop cong Tien kiem vat ly 0 credit (nhanh then/else), khoa cung ty le 16:9 tu Seedream 5.5 sang Veo 3.1 Lite 4s va tach sach chi dan giong doc Eleven v4.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "ask-vertical-brief",
+          "type": "ask",
+          "label": "Thong so chien dich & 4 nganh B2B",
+          "config": {
+            "fields": [
+              {
+                "key": "robot_tier",
+                "question": "Chon cau hinh Motion 2 muc tieu (M2Basic, M2Advanced, M2Ultra)",
+                "required": true
+              },
+              {
+                "key": "target_verticals",
+                "question": "Xac nhan 4 nganh B2B (Nha may VinFast, Khach san Vinpearl, Teleoperation VN-US, Tuan tra an ninh 24/7)",
+                "required": true
+              },
+              {
+                "key": "verified_truth_specs",
+                "question": "Thong so khoa cung: 1.632 x 489 x 253 mm, 63 kg, 29 DoF, 330 Nm, 12 rad/s, tai 5 kg / dinh 15 kg, pin 2-3 gio, thay pin <60s, Qualcomm Dragonwing IQ9/IQ10",
+                "required": true
+              },
+              {
+                "key": "approval_engineer",
+                "question": "Ten ky su dai dien khoi R&D phe duyet cong cuoi",
+                "required": true
+              }
+            ]
+          },
+          "position": { "x": 60, "y": 320 }
+        },
+        {
+          "id": "media-studio-anchors",
+          "type": "media",
+          "label": "Anchor 01: Anh studio Motion 2 & Logo",
+          "config": {
+            "sources": [
+              "brand/assets.json#motion2_front_studio_cad (Anh chinh dien Motion 2 ty le 1.632 mm khoa hinh dang)",
+              "brand/assets.json#motion2_dexterous_hand_5finger (Can canh ban tay 5 ngon va co tay 29 DoF)",
+              "brand/assets.json#vinmotion_logo_vector (Logo VinMotion va quy chuan dong thuong hieu Qualcomm)"
+            ]
+          },
+          "position": { "x": 60, "y": 640 }
+        },
+        {
+          "id": "text-vertical-script",
+          "type": "text",
+          "label": "Soan kich ban & thong diep 4 nganh (<= 8.000 ky tu)",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-vertical-brief",
+                "role": "Reference",
+                "caption": "Thong so chien dich va cau hinh Motion 2"
+              }
+            ],
+            "prompt": "Lap ke hoach JSON gon gom 4 muc cho 4 nganh thuong mai cua Motion 2 dua tren @[Thong so chien dich & 4 nganh B2B](step:ask-vertical-brief): (1) Nha may VinFast, (2) Khach san Vinpearl, (3) Teleoperation VN-US giai IEEE Humanoids 2026, (4) Tuan tra an ninh 24/7 thay pin <60s. Moi muc gom visual_prompt_16x9, motion_prompt_4s, spoken_vo_clean (TUYET DOI KHONG CHUA dau ngoac vuong [...] chi dan dien xuat), voice_instructions va nhan bat buoc 'AI Concept Visualization'. Bat buoc giu dung thong so: cao 1.632 mm, nang 63 kg, 29 DoF, mo men 330 Nm, tai dinh muc 5 kg / dinh 15 kg (khong gop chung bai test toan than 40 kg thanh tai tay), thay pin nong duoi 60 giay, chip Qualcomm Dragonwing IQ9/IQ10. Tong do dai dau ra TOI DA 8.000 ky tu de tranh loi gioi han 50.000 ky tu cua buoc sau."
+          },
+          "position": { "x": 420, "y": 320 }
+        },
+        {
+          "id": "text-spec-gate",
+          "type": "text",
+          "label": "Cong Tien kiem vat ly 0 credit (Physical-Spec Gate)",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:text-vertical-script",
+                "role": "Reference",
+                "caption": "Bo kich ban va thong diep 4 nganh can kiem toan"
+              }
+            ],
+            "prompt": "Kiem toan nghiem ngat noi dung trong @[Soan kich ban & thong diep 4 nganh (<= 8.000 ky tu)](step:text-vertical-script) theo 8 quy tac khoa cung: (1) Tai trong tay khong vuot 15 kg (dinh muc 5 kg, dinh 15 kg; tach rieng bai test chiu luc toan than 40 kg neu co nhac); (2) So bac tu do Motion 2 bat buoc la 29 DoF (khong nham 24 DoF cua MiniMotion); (3) Thoi luong pin khong vuot 3 gio neu khong neu co che thay pin nong duoi 60 giay; (4) Ten chip doi tac dung chuan Qualcomm Dragonwing IQ9/IQ10 (cam ghi Snapdragon); (5) Khong co dau ngoac vuong [...] trong truong spoken_vo_clean; (6) Bat buoc co nhan 'AI Concept Visualization'; (7) Khong co tuyen bo tu chu tuyet doi '100%' hay thay the toan bo cong nhan; (8) Tong do dai <= 8.000 ky tu. Neu 0 loi vi pham, tra ve DUY NHAT dung 4 ky tu PASS (khong dau ngoac kep, khong JSON, khong markdown, khong xuong dong). Neu co loi, tra ve FIX kem danh sach ma loi can sua. Tong do dai dau ra toi da 4.000 ky tu."
+          },
+          "position": { "x": 780, "y": 320 }
+        },
+        {
+          "id": "if-spec-pass",
+          "type": "if",
+          "label": "Cong kiem soat dat chuan vat ly?",
+          "config": {
+            "op": "equals",
+            "ref": "@step:text-spec-gate",
+            "value": "PASS"
+          },
+          "position": { "x": 1140, "y": 320 }
+        },
+        {
+          "id": "agent-spec-repair",
+          "type": "agent",
+          "label": "Sua tu dong theo Truth Sheet (max_auto_retries=2)",
+          "config": {
+            "prompt": "Nhanh else khi cong Tien kiem vat ly phat hien sai lech. Doc danh sach ma loi tu @[Cong Tien kiem vat ly 0 credit (Physical-Spec Gate)](step:text-spec-gate), doi chieu voi starter-pack/motion2_truth_sheet.md de sua lai chinh xac thong so (29 DoF, 330 Nm, tai 5 kg / 15 kg, pin 2-3 gio kem thay pin nong <60s, Qualcomm Dragonwing IQ9/IQ10), xoa sach [...] khoi kich ban thoai va them nhan 'AI Concept Visualization'. Ap dung Circuit Breaker max_auto_retries=2; neu qua 2 lan van loi thi dung luong va bao Ky su R&D kiem tra thu cong, tuyet doi khong dot credit render video."
+          },
+          "position": { "x": 1140, "y": 40 }
+        },
+        {
+          "id": "foreach-4-verticals",
+          "type": "foreach",
+          "label": "Lap san xuat 4 nganh thuong mai",
+          "config": {
+            "over": [
+              "Nganh 1: San xuat thong minh tai Nha may xe dien VinFast (tai 5 kg, thao tac chinh xac)",
+              "Nganh 2: Khach san va nghi duong 5 sao Vinpearl (don tiep, giao tiep an toan, dung 3 gio)",
+              "Nganh 3: Dieu khien toan than xuyen bien gioi VN-US dat giai IEEE Humanoids 2026",
+              "Nganh 4: Tuan tra an ninh ca dem 24/7 va tu thay pin nong duoi 60 giay"
+            ]
+          },
+          "position": { "x": 1520, "y": 240 }
+        },
+        {
+          "id": "image-vertical-16x9",
+          "type": "image",
+          "label": "Anh thuong mai 16:9 (Seedream 5.5 + product_lock)",
+          "parentId": "foreach-4-verticals",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:media-studio-anchors",
+                "role": "Reference",
+                "caption": "Khoa hinh dang studio Motion 2 chuan 1.632 mm va ban tay 5 ngon"
+              }
+            ],
+            "count": 1,
+            "aspectRatio": "16:9",
+            "prompt": "Tao anh boi canh thuong mai ty le 16:9 cho muc: @step:item, dua tren kich ban da duyet o @[Soan kich ban & thong diep 4 nganh (<= 8.000 ky tu)](step:text-vertical-script). Khoa nguyen hinh dang co khi, ty le chieu cao 1.632 mm so voi nguoi that va ban tay 5 ngon tu @[Anchor 01: Anh studio Motion 2 & Logo](step:media-studio-anchors). Anh sang cong nghiep chan thuc, khong phong cach vien tuong cyborg, vat the cam nam dung ty le 5 kg tro xuong. Chua vung an toan goc duoi de gan nhan 'AI Concept Visualization'."
+          },
+          "position": { "x": 40, "y": 110 }
+        },
+        {
+          "id": "video-vertical-4s",
+          "type": "video",
+          "label": "Clip tac vu 4 giay 16:9 (Veo 3.1 Lite khoa ty le)",
+          "parentId": "foreach-4-verticals",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:image-vertical-16x9",
+                "role": "Reference",
+                "caption": "Khung hinh dau 16:9 da khoa san pham Motion 2"
+              }
+            ],
+            "count": 1,
+            "aspectRatio": "16:9",
+            "durationSeconds": 4,
+            "prompt": "Video ngang 16:9 thoi luong 4 giay cho muc: @step:item, bam sat khung hinh dau @[Anh thuong mai 16:9 (Seedream 5.5 + product_lock)](step:image-vertical-16x9). Chuyen dong dong hoc muot, on dinh trong tam 29 DoF, khong bien dang khop goi hay ngon tay, khong tao vien den letterbox."
+          },
+          "position": { "x": 40, "y": 360 }
+        },
+        {
+          "id": "speech-vertical-vo",
+          "type": "speech",
+          "label": "Thuyet minh sach 16s (Eleven v4 tach chi dan)",
+          "parentId": "foreach-4-verticals",
+          "config": {
+            "prompt": "Noi dung minh hoa mo phong AI Concept Visualization cho muc @step:item. Robot hinh nguoi Motion 2 cao 1.632 mm, nang 63 kg voi 29 bac tu do, mo men khop goi 330 Nm, tai dinh muc 5 kg, dinh 15 kg va co che thay pin nong duoi 60 giay tren nen tang Qualcomm Dragonwing.",
+            "instructions": "Giong thuyet minh ky thuat chuyen nghiep, nhip cham rai ro tung con so thong so, khong cuong dieu quang cao, khong doc bat ky ghi chu nao trong ngoac."
+          },
+          "position": { "x": 40, "y": 610 }
+        },
+        {
+          "id": "agent-eng-signoff",
+          "type": "agent",
+          "label": "Hang doi Phe duyet Ky su R&D (Engineering Sign-off)",
+          "config": {
+            "prompt": "Tong hop toan bo 4 goi tai san tu @[Lap san xuat 4 nganh thuong mai](step:foreach-4-verticals) va doi chieu voi @[Anchor 01: Anh studio Motion 2 & Logo](step:media-studio-anchors). Xac nhan 100% khung hinh deu gan nhan minh bach 'AI Concept Visualization', ty le video 16:9 khong vien den, am luong WAV dat chuan -1,8 dBFS va gui lien ket duyet truc tiep cho ky su R&D trong @[Thong so chien dich & 4 nganh B2B](step:ask-vertical-brief)."
+          },
+          "position": { "x": 2040, "y": 320 }
+        },
+        {
+          "id": "text-pitch-manifest",
+          "type": "text",
+          "label": "Xuat nhat ky ban giao & hoa don credit 2 lop (<= 8.000 ky tu)",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:agent-eng-signoff",
+                "role": "Reference",
+                "caption": "Ket qua duyet ky su va danh sach tai san 4 nganh"
+              }
+            ],
+            "prompt": "Xuat bao cao ban giao JSON gon tu @[Hang doi Phe duyet Ky su R&D (Engineering Sign-off)](step:agent-eng-signoff) gom: asset_list (4 nganh x anh 16:9, video 4s, audio), ai_disclosure_verified=true, hardware_specs_locked='29 DoF / 330 Nm / 5-15 kg / <60s swap', estimated_media_credits=5252, optimized_orchestration_pct=10 va engineer_signoff_status. Tong do dai toi da 6.000 ky tu."
+          },
+          "position": { "x": 2400, "y": 320 }
+        }
+      ],
+      "edges": [
+        { "id": "edge-1", "source": "ask-vertical-brief", "target": "text-vertical-script" },
+        { "id": "edge-2", "source": "text-vertical-script", "target": "text-spec-gate" },
+        { "id": "edge-3", "source": "text-spec-gate", "target": "if-spec-pass" },
+        { "id": "edge-4", "source": "if-spec-pass", "target": "agent-spec-repair", "port": "else" },
+        { "id": "edge-5", "source": "if-spec-pass", "target": "foreach-4-verticals", "port": "then" },
+        { "id": "edge-6", "source": "media-studio-anchors", "target": "foreach-4-verticals" },
+        { "id": "edge-7", "source": "image-vertical-16x9", "target": "video-vertical-4s" },
+        { "id": "edge-8", "source": "foreach-4-verticals", "target": "agent-eng-signoff" },
+        { "id": "edge-9", "source": "media-studio-anchors", "target": "agent-eng-signoff" },
+        { "id": "edge-10", "source": "agent-eng-signoff", "target": "text-pitch-manifest" }
+      ]
+    }
+  }
+}
